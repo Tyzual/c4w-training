@@ -2,6 +2,8 @@
 #include <array>
 #include <cstdint>
 #include <cstdio>
+#include <map>
+#include <utility>
 
 namespace c4wt {
 namespace core {
@@ -10,6 +12,7 @@ namespace block {
 namespace data {
 
 constexpr static uint8_t MAX_STAT = 4;
+constexpr static uint8_t MAX_STAT_MASK = 3;
 
 struct tile {
   int dot_;
@@ -55,6 +58,8 @@ public:
   const auto &get_data() const { return data_; }
 
   constexpr static uint32_t DIM = 3;
+  constexpr static char NAME = 't';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
   using data_type = block_data_type<DIM>;
 
 private:
@@ -92,6 +97,8 @@ public:
 
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
+  constexpr static char NAME = 'l';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
 private:
   block_container_type<DIM> data_;
@@ -128,6 +135,8 @@ public:
 
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
+  constexpr static char NAME = 'j';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
 private:
   block_container_type<DIM> data_;
@@ -165,6 +174,8 @@ public:
 
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
+  constexpr static char NAME = 's';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
 private:
   block_container_type<DIM> data_;
@@ -201,6 +212,8 @@ public:
 
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
+  constexpr static char NAME = 'z';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
 private:
   block_container_type<DIM> data_;
@@ -234,6 +247,8 @@ public:
 
   constexpr static uint32_t DIM = 2;
   using data_type = block_data_type<DIM>;
+  constexpr static char NAME = 'o';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 0;
 
 private:
   block_container_type<DIM> data_;
@@ -275,6 +290,8 @@ public:
 
   constexpr static uint32_t DIM = 4;
   using data_type = block_data_type<DIM>;
+  constexpr static char NAME = 'i';
+  constexpr static uint8_t WALL_KICK_TABLE_IDX = 2;
 
 private:
   block_container_type<DIM> data_;
@@ -283,21 +300,117 @@ private:
 
 class stat {
 public:
-  constexpr stat() : s_(0) {}
+  constexpr stat(uint8_t s = 0) : s_(s) {}
   operator uint8_t() const { return s_; }
   uint8_t operator++() {
     ++s_;
-    s_ %= data::MAX_STAT;
+    s_ &= data::MAX_STAT_MASK;
     return s_;
   }
   uint8_t operator--() {
     --s_;
-    s_ %= data::MAX_STAT;
+    s_ &= data::MAX_STAT_MASK;
     return s_;
+  }
+
+  stat operator+(uint8_t i) const {
+    return stat((s_ + i) & data::MAX_STAT_MASK);
+  }
+
+  stat operator-(uint8_t i) const {
+    return stat((s_ - i) & data::MAX_STAT_MASK);
   }
 
 private:
   uint8_t s_;
+};
+
+// 没有踢墙表的方块
+// 哪个方块没有踢墙表呢，好难猜啊
+template <uint8_t wall_kick_idx> struct wall_kick_map {};
+
+// j l s t z 方块踢墙表
+template <> struct wall_kick_map<1> {
+  const static inline std::map<
+      std::pair<stat /* from */, stat /* to */>,
+      std::array<std::pair<int8_t, int8_t>,
+                 5> /* move direction (0, 0) at left-bottom */>
+      map{
+          // 0->R
+          {std::make_pair(stat(0), stat(1)),
+           {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, 1),
+            std::make_pair(0, -2), std::make_pair(-1, -2)}},
+          // R->0
+          {std::make_pair(stat(1), stat(0)),
+           {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, -1),
+            std::make_pair(0, 2), std::make_pair(1, 2)}},
+          // R->2
+          {std::make_pair(stat(1), stat(2)),
+           {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, -1),
+            std::make_pair(0, 2), std::make_pair(1, 2)}},
+          // 2->R
+          {std::make_pair(stat(2), stat(1)),
+           {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, 1),
+            std::make_pair(0, -2), std::make_pair(-1, -2)}},
+          // 2->L
+          {std::make_pair(stat(2), stat(3)),
+           {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, 1),
+            std::make_pair(0, -2), std::make_pair(+1, -2)}},
+          // L->2
+          {std::make_pair(stat(3), stat(2)),
+           {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, -1),
+            std::make_pair(0, 2), std::make_pair(-1, 2)}},
+          // L->0
+          {std::make_pair(stat(3), stat(0)),
+           {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, -1),
+            std::make_pair(0, 2), std::make_pair(-1, 2)}},
+          // 0->L
+          {std::make_pair(stat(3), stat(0)),
+           {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, 1),
+            std::make_pair(0, -2), std::make_pair(1, -2)}},
+  };
+};
+
+// i 方块踢墙表
+template <> struct wall_kick_map<2> {
+  const static inline std::map<
+      std::pair<stat /* from */, stat /* to */>,
+      std::array<std::pair<int8_t, int8_t>,
+                 5> /* move direction (0, 0) at left-bottom */>
+      map{
+          // 0->R
+          {std::make_pair(stat(0), stat(1)),
+           {std::make_pair(0, 0), std::make_pair(-2, 0), std::make_pair(1, 0),
+            std::make_pair(-2, -1), std::make_pair(1, 2)}},
+          // R->0
+          {std::make_pair(stat(1), stat(0)),
+           {std::make_pair(0, 0), std::make_pair(2, 0), std::make_pair(-1, 0),
+            std::make_pair(2, 1), std::make_pair(-1, -2)}},
+          // R->2
+          {std::make_pair(stat(1), stat(2)),
+           {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(2, 0),
+            std::make_pair(-1, 2), std::make_pair(2, -1)}},
+          // 2->R
+          {std::make_pair(stat(2), stat(1)),
+           {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(-2, 0),
+            std::make_pair(1, -2), std::make_pair(-2, 1)}},
+          // 2->L
+          {std::make_pair(stat(2), stat(3)),
+           {std::make_pair(0, 0), std::make_pair(2, 0), std::make_pair(-1, 0),
+            std::make_pair(2, 1), std::make_pair(-1, -2)}},
+          // L->2
+          {std::make_pair(stat(3), stat(2)),
+           {std::make_pair(0, 0), std::make_pair(-2, 0), std::make_pair(1, 0),
+            std::make_pair(-2, -1), std::make_pair(1, 2)}},
+          // L->0
+          {std::make_pair(stat(3), stat(0)),
+           {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(-2, 0),
+            std::make_pair(1, -2), std::make_pair(-2, 1)}},
+          // 0->L
+          {std::make_pair(stat(3), stat(0)),
+           {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(2, 0),
+            std::make_pair(-1, 2), std::make_pair(2, -1)}},
+  };
 };
 
 enum class direction {
@@ -339,7 +452,12 @@ public:
     printf("===============\n");
   }
 
+  stat current_stat() const { return current_stat_; }
+
   constexpr static uint32_t DIM = BLOCK_DATA::DIM;
+  constexpr static char BLOCK_NAME = BLOCK_DATA::NAME;
+  constexpr static uint8_t WALL_KICK_TABLE_IDX =
+      BLOCK_DATA::WALL_KICK_TABLE_IDX;
 
 protected:
   stat current_stat_;

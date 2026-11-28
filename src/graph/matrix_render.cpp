@@ -38,7 +38,7 @@ inline uint32_t to_visible_idx(uint32_t y) {
 void render_playground() {
   for (auto y = core::matrix::VISIBLE_HEIGHT; y < core::matrix::HEIGHT; ++y) {
     for (uint32_t x = 0; x < core::matrix::WIDTH; ++x) {
-      if (core::matrix::ground_[x][y].dot_) {
+      if (core::matrix::ground_[y][x].dot_) {
         Vector2 top_left{0};
         top_left.x = matrix_top_left_pixel.x + x * tile_len_pixel;
         top_left.y = matrix_top_left_pixel.y + to_visible_idx(y) * tile_len_pixel;
