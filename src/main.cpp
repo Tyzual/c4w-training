@@ -1,7 +1,7 @@
 #include "constant/constant.h"
 #include "core/block.h"
 #include "core/playground.h"
-#include "raylib.h"
+#include "graph/render.h"
 
 #define CHECK_PRINT(x)                                                         \
   printf("block dim:%u\n", x.DIM);                                             \
@@ -42,5 +42,13 @@ static void _test() {
 int main(void) {
   InitWindow(c4wt::constant::SCREEN_WIDTH, c4wt::constant::SCREEN_HEIGHT,
              c4wt::constant::PROJECT_NAME);
+  SetTargetFPS(c4wt::constant::FPS);
+  c4wt::core::matrix::test::fill_matrix();
+
+  while (!WindowShouldClose()) {
+    c4wt::render::render();
+  }
+
+  CloseWindow();
   return 0;
 }
