@@ -12,7 +12,7 @@ std::variant<block::i, block::o, block::t, block::j, block::l, block::s,
     active_block;
 
 // 坐标原点在左下角
-uint32_t active_block_pos_x;
+int32_t active_block_pos_x;
 bottom_idx active_block_pos_y;
 
 void add_block(char block_name) {
@@ -37,10 +37,49 @@ void add_block(char block_name) {
     throw std::runtime_error("什么雷霆方块");
   } break;
   }
+#undef BLOCK_CASE
 }
 
-constexpr bottom_idx bottom_idx::from_top_idx(uint32_t idx_top) {
+constexpr bottom_idx bottom_idx::from_top_idx(int32_t idx_top) {
   return bottom_idx(39 - idx_top);
+}
+
+void move_active_block(move_direction direction) {
+  switch (direction) {
+  case move_direction::left:
+    ++active_block_pos_x;
+    break;
+  case move_direction::right:
+    --active_block_pos_x;
+    break;
+  case move_direction::down:
+    --active_block_pos_y;
+    break;
+  }
+}
+
+template <typename BLOCK>
+void rotate_tile(BLOCK &block, block::rotate_direction d) {
+  block.rotate(d);
+}
+
+void rotate_active_block(block::rotate_direction d) {
+#define ROTATE(T)                                                              \
+  if (std::holds_alternative<core::block::T>(core::matrix::active_block)) {    \
+    rotate_tile<core::block::T>(                                               \
+        std::get<core::block::T>(core::matrix::active_block), d);              \
+    return;                                                                    \
+  }
+
+  ROTATE(i);
+  ROTATE(o);
+  ROTATE(t);
+  ROTATE(j);
+  ROTATE(l);
+  ROTATE(s);
+  ROTATE(z);
+
+#undef ROTATE
 }
 
 namespace test {

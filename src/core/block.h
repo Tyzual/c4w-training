@@ -301,15 +301,17 @@ private:
 class stat {
 public:
   constexpr stat(uint8_t s = 0) : s_(s) {}
-  operator uint8_t() const { return s_; }
+  operator uint8_t() const {
+    return s_;
+  }
   uint8_t operator++() {
     ++s_;
-    s_ &= data::MAX_STAT_MASK;
+    s_ = s_ & data::MAX_STAT_MASK;
     return s_;
   }
   uint8_t operator--() {
     --s_;
-    s_ &= data::MAX_STAT_MASK;
+    s_ = s_ & data::MAX_STAT_MASK;
     return s_;
   }
 
@@ -413,7 +415,7 @@ template <> struct wall_kick_map<2> {
   };
 };
 
-enum class direction {
+enum class rotate_direction {
   clock_wise,
   counter_clock_wise,
 };
@@ -421,12 +423,12 @@ enum class direction {
 template <typename BLOCK_DATA> class tile {
 public:
   constexpr tile() {}
-  void rotate(direction d) {
+  void rotate(rotate_direction d) {
     switch (d) {
-    case direction::clock_wise:
+    case rotate_direction::clock_wise:
       ++current_stat_;
       break;
-    case direction::counter_clock_wise:
+    case rotate_direction::counter_clock_wise:
       --current_stat_;
       break;
     }
@@ -434,22 +436,6 @@ public:
 
   const typename BLOCK_DATA::data_type &get_current_block_shape() const {
     return data_.get_data()[current_stat_];
-  }
-
-  void print() const {
-    const auto &shape = get_current_block_shape();
-    printf("===============\n");
-    for (const auto &line : shape) {
-      for (const auto &row : line) {
-        if (row.dot_ == 0) {
-          printf(".");
-        } else {
-          printf("x");
-        }
-      }
-      printf("\n");
-    }
-    printf("===============\n");
   }
 
   stat current_stat() const { return current_stat_; }

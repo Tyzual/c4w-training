@@ -8,9 +8,39 @@ int main(void) {
              c4wt::constant::PROJECT_NAME);
   SetTargetFPS(c4wt::constant::FPS);
   c4wt::core::matrix::test::fill_matrix();
-  c4wt::core::matrix::add_block('z');
 
+  static constexpr char block_list[] = {'i', 'o', 't', 'j', 'l', 's', 'z'};
+  static constexpr int block_list_size =
+      sizeof(block_list) / sizeof(block_list[0]);
+  uint32_t counter = 0;
+  uint32_t idx = 0;
+  uint32_t direct = 0;
+
+  auto add_shape = [&] {
+    c4wt::core::matrix::add_block(block_list[idx]);
+    for (int i = 0; i < 3; ++i) {
+      c4wt::core::matrix::move_active_block(
+          c4wt::core::matrix::move_direction::down);
+    }
+  };
+  add_shape();
   while (!WindowShouldClose()) {
+    ++counter;
+    if (counter >= 2 * c4wt::constant::FPS) {
+      ++direct;
+      if (direct >= 4) {
+        ++idx;
+        if (idx >= block_list_size) {
+          idx = 0;
+        }
+        direct = 0;
+        add_shape();
+      } else {
+        c4wt::core::matrix::rotate_active_block(
+            c4wt::core::block::rotate_direction::clock_wise);
+      }
+      counter = 0;
+    }
     c4wt::render::render();
   }
 
