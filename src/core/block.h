@@ -11,6 +11,16 @@ namespace block {
 
 namespace data {
 
+enum class block_type {
+  i,
+  o,
+  t,
+  j,
+  l,
+  s,
+  z,
+};
+
 constexpr static uint8_t MAX_STAT = 4;
 constexpr static uint8_t MAX_STAT_MASK = 3;
 
@@ -25,285 +35,299 @@ using block_data_type = std::array<std::array<tile, SIZE>, SIZE>;
 template <int SIZE>
 using block_container_type = std::array<block_data_type<SIZE>, MAX_STAT>;
 
-class t {
-public:
-  constexpr t()
-      : data_{{
-            {{
-                // stat 0
-                {tile{0, 0}, tile{1, 0}, tile{0, 0}},
-                {tile{1, 1}, tile{1, 2}, tile{1, 3}},
-                {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-            }},
-            {{
-                // stat 1
-                {tile{0, 0}, tile{1, 1}, tile{0, 0}},
-                {tile{0, 0}, tile{1, 2}, tile{1, 0}},
-                {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-            }},
-            {{
-                // stat 2
-                {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                {tile{1, 3}, tile{1, 2}, tile{1, 1}},
-                {tile{0, 0}, tile{1, 0}, tile{0, 0}},
-            }},
-            {{
-                // stat 3
-                {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-                {tile{1, 0}, tile{1, 2}, tile{0, 0}},
-                {tile{0, 0}, tile{1, 1}, tile{0, 0}},
-            }},
-        }} {}
-
-  const auto &get_data() const { return data_; }
-
+struct t {
   constexpr static uint32_t DIM = 3;
-  constexpr static char NAME = 't';
+  constexpr static block_type NAME = block_type::t;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
   using data_type = block_data_type<DIM>;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{{
+      {{
+          // stat 0
+          {tile{0, 0}, tile{1, 0}, tile{0, 0}},
+          {tile{1, 1}, tile{1, 2}, tile{1, 3}},
+          {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+      }},
+      {{
+          // stat 1
+          {tile{0, 0}, tile{1, 1}, tile{0, 0}},
+          {tile{0, 0}, tile{1, 2}, tile{1, 0}},
+          {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+      }},
+      {{
+          // stat 2
+          {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+          {tile{1, 3}, tile{1, 2}, tile{1, 1}},
+          {tile{0, 0}, tile{1, 0}, tile{0, 0}},
+      }},
+      {{
+          // stat 3
+          {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+          {tile{1, 0}, tile{1, 2}, tile{0, 0}},
+          {tile{0, 0}, tile{1, 1}, tile{0, 0}},
+      }},
+  }};
 };
 
-class l {
-public:
-  constexpr l()
-      : data_{{{{
-                   // stat 0
-                   {tile{0, 0}, tile{0, 0}, tile{1, 0}},
-                   {tile{1, 1}, tile{1, 2}, tile{1, 3}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 1
-                   {tile{0, 0}, tile{1, 1}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 3}, tile{1, 0}},
-               }},
-               {{
-                   // stat 2
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 3}, tile{1, 2}, tile{1, 1}},
-                   {tile{1, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 3
-                   {tile{1, 0}, tile{1, 3}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 1}, tile{0, 0}},
-               }}}} {}
-  const auto &get_data() const { return data_; }
-
+struct l {
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
-  constexpr static char NAME = 'l';
+  constexpr static block_type NAME = block_type::l;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{
+      {{{
+           // stat 0
+           {tile{0, 0}, tile{0, 0}, tile{1, 0}},
+           {tile{1, 1}, tile{1, 2}, tile{1, 3}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 1
+           {tile{0, 0}, tile{1, 1}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 3}, tile{1, 0}},
+       }},
+       {{
+           // stat 2
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 3}, tile{1, 2}, tile{1, 1}},
+           {tile{1, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 3
+           {tile{1, 0}, tile{1, 3}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 1}, tile{0, 0}},
+       }}}};
 };
 
-class j {
-public:
-  constexpr j()
-      : data_{{{{
-                   // stat 0
-                   {tile{1, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 1}, tile{1, 2}, tile{1, 3}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 1
-                   {tile{0, 0}, tile{1, 1}, tile{1, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-               }},
-               {{
-                   // stat 2
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 3}, tile{1, 2}, tile{1, 1}},
-                   {tile{0, 0}, tile{0, 0}, tile{1, 0}},
-               }},
-               {{
-                   // stat 3
-                   {tile{0, 0}, tile{1, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-                   {tile{1, 0}, tile{1, 1}, tile{0, 0}},
-               }}}} {}
-  const auto &get_data() const { return data_; }
-
+struct j {
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
-  constexpr static char NAME = 'j';
+  constexpr static block_type NAME = block_type::j;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{
+      {{{
+           // stat 0
+           {tile{1, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 1}, tile{1, 2}, tile{1, 3}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 1
+           {tile{0, 0}, tile{1, 1}, tile{1, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+       }},
+       {{
+           // stat 2
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 3}, tile{1, 2}, tile{1, 1}},
+           {tile{0, 0}, tile{0, 0}, tile{1, 0}},
+       }},
+       {{
+           // stat 3
+           {tile{0, 0}, tile{1, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{1, 0}, tile{1, 1}, tile{0, 0}},
+       }}}};
 };
 
-class s {
-public:
-  constexpr s()
-      : data_{{{{
-                   // stat 0
-                   {tile{0, 0}, tile{1, 0}, tile{1, 1}},
-                   {tile{1, 2}, tile{1, 3}, tile{0, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 1
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 3}, tile{1, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{1, 1}},
-               }},
-               {{
-                   // stat 2
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 3}, tile{1, 2}},
-                   {tile{1, 1}, tile{1, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 3
-                   {tile{1, 1}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 0}, tile{1, 3}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-               }}}} {}
-
-  const auto &get_data() const { return data_; }
-
+struct s {
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
-  constexpr static char NAME = 's';
+  constexpr static block_type NAME = block_type::s;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{
+      {{{
+           // stat 0
+           {tile{0, 0}, tile{1, 0}, tile{1, 1}},
+           {tile{1, 2}, tile{1, 3}, tile{0, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 1
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 3}, tile{1, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{1, 1}},
+       }},
+       {{
+           // stat 2
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 3}, tile{1, 2}},
+           {tile{1, 1}, tile{1, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 3
+           {tile{1, 1}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 0}, tile{1, 3}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+       }}}};
 };
 
-class z {
-public:
-  constexpr z()
-      : data_{{{{
-                   // stat 0
-                   {tile{1, 0}, tile{1, 1}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{1, 3}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 1
-                   {tile{0, 0}, tile{0, 0}, tile{1, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{1, 1}},
-                   {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-               }},
-               {{
-                   // stat 2
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 3}, tile{1, 2}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 1}, tile{1, 0}},
-               }},
-               {{
-                   // stat 3
-                   {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-                   {tile{1, 1}, tile{1, 2}, tile{0, 0}},
-                   {tile{1, 0}, tile{0, 0}, tile{0, 0}},
-               }}}} {}
-  const auto &get_data() const { return data_; }
-
+struct z {
   constexpr static uint32_t DIM = 3;
   using data_type = block_data_type<DIM>;
-  constexpr static char NAME = 'z';
+  constexpr static block_type NAME = block_type::z;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 1;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{
+      {{{
+           // stat 0
+           {tile{1, 0}, tile{1, 1}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{1, 3}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 1
+           {tile{0, 0}, tile{0, 0}, tile{1, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{1, 1}},
+           {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+       }},
+       {{
+           // stat 2
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 3}, tile{1, 2}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 1}, tile{1, 0}},
+       }},
+       {{
+           // stat 3
+           {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+           {tile{1, 1}, tile{1, 2}, tile{0, 0}},
+           {tile{1, 0}, tile{0, 0}, tile{0, 0}},
+       }}}};
 };
 
-class o {
-public:
-  constexpr o()
-      : data_{{{{
-                   // stat 0
-                   {tile{1, 0}, tile{1, 1}},
-                   {tile{1, 2}, tile{1, 3}},
-               }},
-               {{
-                   // stat 1
-                   {tile{1, 2}, tile{1, 0}},
-                   {tile{1, 3}, tile{1, 1}},
-               }},
-               {{
-                   // stat 2
-                   {tile{1, 3}, tile{1, 2}},
-                   {tile{1, 1}, tile{1, 0}},
-               }},
-               {{
-                   // stat 3
-                   {tile{1, 1}, tile{1, 3}},
-                   {tile{1, 0}, tile{1, 2}},
-               }}}} {}
-
-  const auto &get_data() const { return data_; }
-
+struct o {
   constexpr static uint32_t DIM = 2;
   using data_type = block_data_type<DIM>;
-  constexpr static char NAME = 'o';
+  constexpr static block_type NAME = block_type::o;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 0;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{{{{
+                                                       // stat 0
+                                                       {tile{1, 0}, tile{1, 1}},
+                                                       {tile{1, 2}, tile{1, 3}},
+                                                   }},
+                                                   {{
+                                                       // stat 1
+                                                       {tile{1, 2}, tile{1, 0}},
+                                                       {tile{1, 3}, tile{1, 1}},
+                                                   }},
+                                                   {{
+                                                       // stat 2
+                                                       {tile{1, 3}, tile{1, 2}},
+                                                       {tile{1, 1}, tile{1, 0}},
+                                                   }},
+                                                   {{
+                                                       // stat 3
+                                                       {tile{1, 1}, tile{1, 3}},
+                                                       {tile{1, 0}, tile{1, 2}},
+                                                   }}}};
 };
 
-class i {
-public:
-  constexpr i()
-      : data_{{{{
-                   // stat 0
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 0}, tile{1, 1}, tile{1, 2}, tile{1, 3}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 1
-                   {tile{0, 0}, tile{0, 0}, tile{1, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{1, 1}, tile{0, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{1, 2}, tile{0, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{1, 3}, tile{0, 0}},
-               }},
-               {{
-                   // stat 2
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-                   {tile{1, 3}, tile{1, 2}, tile{1, 1}, tile{1, 0}},
-                   {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-               }},
-               {{
-                   // stat 3
-                   {tile{0, 0}, tile{1, 3}, tile{0, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 2}, tile{0, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 1}, tile{0, 0}, tile{0, 0}},
-                   {tile{0, 0}, tile{1, 0}, tile{0, 0}, tile{0, 0}},
-               }}}} {}
-
-  const auto &get_data() const { return data_; }
-
+struct i {
   constexpr static uint32_t DIM = 4;
   using data_type = block_data_type<DIM>;
-  constexpr static char NAME = 'i';
+  constexpr static block_type NAME = block_type::i;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 2;
 
-private:
-  block_container_type<DIM> data_;
+  constexpr static block_container_type<DIM> data{
+      {{{
+           // stat 0
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 0}, tile{1, 1}, tile{1, 2}, tile{1, 3}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 1
+           {tile{0, 0}, tile{0, 0}, tile{1, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{1, 1}, tile{0, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{1, 3}, tile{0, 0}},
+       }},
+       {{
+           // stat 2
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{1, 3}, tile{1, 2}, tile{1, 1}, tile{1, 0}},
+           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+       }},
+       {{
+           // stat 3
+           {tile{0, 0}, tile{1, 3}, tile{0, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 2}, tile{0, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 1}, tile{0, 0}, tile{0, 0}},
+           {tile{0, 0}, tile{1, 0}, tile{0, 0}, tile{0, 0}},
+       }}}};
 };
 } // namespace data
 
-class stat {
+template <data::block_type _>
+struct to_block_data{};
+
+template<> struct to_block_data<data::block_type::i> {
+  using type = data::i;
+};
+
+template<> struct to_block_data<data::block_type::o> {
+  using type = data::o;
+};
+
+template<> struct to_block_data<data::block_type::t> {
+  using type = data::t;
+};
+
+template<> struct to_block_data<data::block_type::s> {
+  using type = data::s;
+};
+
+template<> struct to_block_data<data::block_type::z> {
+  using type = data::z;
+};
+
+template<> struct to_block_data<data::block_type::l> {
+  using type = data::l;
+};
+
+template<> struct to_block_data<data::block_type::j> {
+  using type = data::j;
+};
+
+class direction {
 public:
-  constexpr stat(uint8_t s = 0) : s_(s) {}
-  operator uint8_t() const {
-    return s_;
+  enum class rotate_direction {
+    clock_wise,
+    counter_clock_wise,
+  };
+
+  explicit constexpr direction(uint8_t s = 0) : s_(s) {}
+  operator uint8_t() const { return s_; }
+
+  direction next_clock_wise() const { return operator+(1); }
+
+  direction next_counter_clock_wise() const { return operator-(1); }
+
+  direction &rotate(rotate_direction d) {
+    switch (d) {
+    case rotate_direction::clock_wise: {
+      operator++();
+    } break;
+    case rotate_direction::counter_clock_wise: {
+      operator--();
+      break;
+    }
+    }
+    return *this;
   }
+
+  void reset() { s_ = 0; }
+
+private:
   uint8_t operator++() {
     ++s_;
     s_ = s_ & data::MAX_STAT_MASK;
@@ -315,12 +339,12 @@ public:
     return s_;
   }
 
-  stat operator+(uint8_t i) const {
-    return stat((s_ + i) & data::MAX_STAT_MASK);
+  direction operator+(uint8_t i) const {
+    return direction((s_ + i) & data::MAX_STAT_MASK);
   }
 
-  stat operator-(uint8_t i) const {
-    return stat((s_ - i) & data::MAX_STAT_MASK);
+  direction operator-(uint8_t i) const {
+    return direction((s_ - i) & data::MAX_STAT_MASK);
   }
 
 private:
@@ -334,40 +358,40 @@ template <uint8_t wall_kick_idx> struct wall_kick_map {};
 // j l s t z 方块踢墙表
 template <> struct wall_kick_map<1> {
   const static inline std::map<
-      std::pair<stat /* from */, stat /* to */>,
+      std::pair<direction /* from */, direction /* to */>,
       std::array<std::pair<int8_t, int8_t>,
                  5> /* move direction (0, 0) at left-bottom */>
       map{
           // 0->R
-          {std::make_pair(stat(0), stat(1)),
+          {std::make_pair(direction(0), direction(1)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, 1),
             std::make_pair(0, -2), std::make_pair(-1, -2)}},
           // R->0
-          {std::make_pair(stat(1), stat(0)),
+          {std::make_pair(direction(1), direction(0)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, -1),
             std::make_pair(0, 2), std::make_pair(1, 2)}},
           // R->2
-          {std::make_pair(stat(1), stat(2)),
+          {std::make_pair(direction(1), direction(2)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, -1),
             std::make_pair(0, 2), std::make_pair(1, 2)}},
           // 2->R
-          {std::make_pair(stat(2), stat(1)),
+          {std::make_pair(direction(2), direction(1)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, 1),
             std::make_pair(0, -2), std::make_pair(-1, -2)}},
           // 2->L
-          {std::make_pair(stat(2), stat(3)),
+          {std::make_pair(direction(2), direction(3)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, 1),
             std::make_pair(0, -2), std::make_pair(+1, -2)}},
           // L->2
-          {std::make_pair(stat(3), stat(2)),
+          {std::make_pair(direction(3), direction(2)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, -1),
             std::make_pair(0, 2), std::make_pair(-1, 2)}},
           // L->0
-          {std::make_pair(stat(3), stat(0)),
+          {std::make_pair(direction(3), direction(0)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, -1),
             std::make_pair(0, 2), std::make_pair(-1, 2)}},
           // 0->L
-          {std::make_pair(stat(3), stat(0)),
+          {std::make_pair(direction(3), direction(0)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, 1),
             std::make_pair(0, -2), std::make_pair(1, -2)}},
   };
@@ -376,87 +400,44 @@ template <> struct wall_kick_map<1> {
 // i 方块踢墙表
 template <> struct wall_kick_map<2> {
   const static inline std::map<
-      std::pair<stat /* from */, stat /* to */>,
+      std::pair<direction /* from */, direction /* to */>,
       std::array<std::pair<int8_t, int8_t>,
                  5> /* move direction (0, 0) at left-bottom */>
       map{
           // 0->R
-          {std::make_pair(stat(0), stat(1)),
+          {std::make_pair(direction(0), direction(1)),
            {std::make_pair(0, 0), std::make_pair(-2, 0), std::make_pair(1, 0),
             std::make_pair(-2, -1), std::make_pair(1, 2)}},
           // R->0
-          {std::make_pair(stat(1), stat(0)),
+          {std::make_pair(direction(1), direction(0)),
            {std::make_pair(0, 0), std::make_pair(2, 0), std::make_pair(-1, 0),
             std::make_pair(2, 1), std::make_pair(-1, -2)}},
           // R->2
-          {std::make_pair(stat(1), stat(2)),
+          {std::make_pair(direction(1), direction(2)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(2, 0),
             std::make_pair(-1, 2), std::make_pair(2, -1)}},
           // 2->R
-          {std::make_pair(stat(2), stat(1)),
+          {std::make_pair(direction(2), direction(1)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(-2, 0),
             std::make_pair(1, -2), std::make_pair(-2, 1)}},
           // 2->L
-          {std::make_pair(stat(2), stat(3)),
+          {std::make_pair(direction(2), direction(3)),
            {std::make_pair(0, 0), std::make_pair(2, 0), std::make_pair(-1, 0),
             std::make_pair(2, 1), std::make_pair(-1, -2)}},
           // L->2
-          {std::make_pair(stat(3), stat(2)),
+          {std::make_pair(direction(3), direction(2)),
            {std::make_pair(0, 0), std::make_pair(-2, 0), std::make_pair(1, 0),
             std::make_pair(-2, -1), std::make_pair(1, 2)}},
           // L->0
-          {std::make_pair(stat(3), stat(0)),
+          {std::make_pair(direction(3), direction(0)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(-2, 0),
             std::make_pair(1, -2), std::make_pair(-2, 1)}},
           // 0->L
-          {std::make_pair(stat(3), stat(0)),
+          {std::make_pair(direction(3), direction(0)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(2, 0),
             std::make_pair(-1, 2), std::make_pair(2, -1)}},
   };
 };
-
-enum class rotate_direction {
-  clock_wise,
-  counter_clock_wise,
-};
-
-template <typename BLOCK_DATA> class tile {
-public:
-  constexpr tile() {}
-  void rotate(rotate_direction d) {
-    switch (d) {
-    case rotate_direction::clock_wise:
-      ++current_stat_;
-      break;
-    case rotate_direction::counter_clock_wise:
-      --current_stat_;
-      break;
-    }
-  }
-
-  const typename BLOCK_DATA::data_type &get_current_block_shape() const {
-    return data_.get_data()[current_stat_];
-  }
-
-  stat current_stat() const { return current_stat_; }
-
-  constexpr static uint32_t DIM = BLOCK_DATA::DIM;
-  constexpr static char BLOCK_NAME = BLOCK_DATA::NAME;
-  constexpr static uint8_t WALL_KICK_TABLE_IDX =
-      BLOCK_DATA::WALL_KICK_TABLE_IDX;
-
-protected:
-  stat current_stat_;
-  BLOCK_DATA data_;
-};
-
-using i = tile<data::i>;
-using o = tile<data::o>;
-using t = tile<data::t>;
-using j = tile<data::j>;
-using l = tile<data::l>;
-using s = tile<data::s>;
-using z = tile<data::z>;
 
 } // namespace block
 } // namespace core

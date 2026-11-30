@@ -52,9 +52,8 @@ void render_playground() {
 }
 
 template <typename BLOCK> void render_tile(const BLOCK &block) {
-  const auto &shape = block.get_current_block_shape();
-  for (int i = 0; i < shape.size(); ++i) {
-    const auto &row = shape[i]; /* 横行*/
+  for (int i = 0; i < block.size(); ++i) {
+    const auto &row = block[i]; /* 横行*/
     for (int j = 0; j < row.size(); ++j) {
       if (row[j].dot_) {
         auto pos_x = core::matrix::active_block_pos_x + j;
@@ -74,22 +73,26 @@ template <typename BLOCK> void render_tile(const BLOCK &block) {
 }
 
 void render_active_block() {
-#define RENDER(T)                                                              \
-  if (std::holds_alternative<core::block::T>(core::matrix::active_block)) {    \
-    render_tile<core::block::T>(                                               \
-        std::get<core::block::T>(core::matrix::active_block));                 \
-    return;                                                                    \
+
+#define CASE(B_TYPE)                                                           \
+  case core::block::data::block_type::B_TYPE: {                                \
+    render_tile<typename core::block::to_block_data<                           \
+        core::block::data::block_type::B_TYPE>::type::data_type>(              \
+        core::matrix::get_active_block<                                        \
+            core::block::data::block_type::B_TYPE>());                         \
+  } break;
+
+  switch (core::matrix::active_block_type) {
+    CASE(i);
+    CASE(o);
+    CASE(t);
+    CASE(j);
+    CASE(l);
+    CASE(s);
+    CASE(z);
   }
 
-  RENDER(i);
-  RENDER(o);
-  RENDER(t);
-  RENDER(j);
-  RENDER(l);
-  RENDER(s);
-  RENDER(z);
-
-#undef RENDER
+#undef CASE
 }
 
 } // namespace render

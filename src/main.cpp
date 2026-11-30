@@ -9,7 +9,15 @@ int main(void) {
   SetTargetFPS(c4wt::constant::FPS);
   c4wt::core::matrix::test::fill_matrix();
 
-  static constexpr char block_list[] = {'i', 'o', 't', 'j', 'l', 's', 'z'};
+  static constexpr c4wt::core::block::data::block_type block_list[] = {
+      c4wt::core::block::data::block_type::i,
+      c4wt::core::block::data::block_type::o,
+      c4wt::core::block::data::block_type::t,
+      c4wt::core::block::data::block_type::s,
+      c4wt::core::block::data::block_type::z,
+      c4wt::core::block::data::block_type::j,
+      c4wt::core::block::data::block_type::l,
+  };
   static constexpr int block_list_size =
       sizeof(block_list) / sizeof(block_list[0]);
   uint32_t counter = 0;
@@ -37,7 +45,7 @@ int main(void) {
         add_shape();
       } else {
         c4wt::core::matrix::rotate_active_block(
-            c4wt::core::block::rotate_direction::clock_wise);
+            c4wt::core::block::direction::rotate_direction::clock_wise);
       }
       counter = 0;
     }

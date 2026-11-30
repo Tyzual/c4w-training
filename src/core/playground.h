@@ -60,11 +60,11 @@ private:
 // 游戏中只显示下20格
 // 所以y轴初始坐标为22
 // （显示区域外的）左上角为（0,0）
-template <typename BLOCK_TYPE> Vector2 get_init_position() {
-  if constexpr (BLOCK_TYPE::DIM == 2) {
+template <typename BLOCK_DATA> Vector2 get_init_position() {
+  if constexpr (BLOCK_DATA::DIM == 2) {
     // o block
     return Vector2(4, 17);
-  } else if constexpr (BLOCK_TYPE::DIM == 3 || BLOCK_TYPE::DIM == 4) {
+  } else if constexpr (BLOCK_DATA::DIM == 3 || BLOCK_DATA::DIM == 4) {
     // l j s z t i block
     return Vector2(3, 17);
   } else {
@@ -73,15 +73,14 @@ template <typename BLOCK_TYPE> Vector2 get_init_position() {
   std::unreachable();
 }
 
-extern std::variant<block::i, block::o, block::t, block::j, block::l, block::s,
-                    block::z>
-    active_block;
-
 // 当前活动方块的坐标
 extern int32_t active_block_pos_x;
 extern bottom_idx active_block_pos_y;
 
-void add_block(char block_name);
+extern block::direction active_block_direction;
+extern block::data::block_type active_block_type;
+
+void add_block(block::data::block_type block_type);
 
 enum class move_direction {
   left,
@@ -90,7 +89,12 @@ enum class move_direction {
 };
 
 void move_active_block(move_direction direction);
-void rotate_active_block(block::rotate_direction d);
+void rotate_active_block(block::direction::rotate_direction d);
+
+template <core::block::data::block_type type>
+const typename block::to_block_data<type>::type::data_type &get_active_block() {
+  return block::to_block_data<type>::type::data[active_block_direction];
+}
 
 namespace test {
 void fill_matrix();

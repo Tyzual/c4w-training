@@ -7,25 +7,27 @@ namespace core {
 namespace matrix {
 std::array<std::array<block::data::tile, WIDTH>, HEIGHT> ground_{0};
 
-std::variant<block::i, block::o, block::t, block::j, block::l, block::s,
-             block::z>
-    active_block;
-
 // 坐标原点在左下角
 int32_t active_block_pos_x;
 bottom_idx active_block_pos_y;
 
-void add_block(char block_name) {
+block::direction active_block_direction;
+block::data::block_type active_block_type;
 
-#define BLOCK_CASE(B_NAME)                                                     \
-  case #B_NAME[0]: {                                                           \
-    active_block = block::B_NAME();                                            \
-    auto init_pos = get_init_position<block::B_NAME>();                        \
+void add_block(block::data::block_type block_type) {
+
+  active_block_type = block_type;
+  active_block_direction.reset();
+
+#define BLOCK_CASE(B_TYPE)                                                     \
+  case block::data::block_type::B_TYPE: {                                      \
+    auto init_pos = get_init_position<                                         \
+        block::to_block_data<block::data::block_type::B_TYPE>::type>();        \
     active_block_pos_x = init_pos.x;                                           \
     active_block_pos_y = bottom_idx::from_top_idx(init_pos.y);                 \
   } break;
 
-  switch (block_name) {
+  switch (block_type) {
     BLOCK_CASE(i);
     BLOCK_CASE(o);
     BLOCK_CASE(t);
@@ -58,28 +60,8 @@ void move_active_block(move_direction direction) {
   }
 }
 
-template <typename BLOCK>
-void rotate_tile(BLOCK &block, block::rotate_direction d) {
-  block.rotate(d);
-}
-
-void rotate_active_block(block::rotate_direction d) {
-#define ROTATE(T)                                                              \
-  if (std::holds_alternative<core::block::T>(core::matrix::active_block)) {    \
-    rotate_tile<core::block::T>(                                               \
-        std::get<core::block::T>(core::matrix::active_block), d);              \
-    return;                                                                    \
-  }
-
-  ROTATE(i);
-  ROTATE(o);
-  ROTATE(t);
-  ROTATE(j);
-  ROTATE(l);
-  ROTATE(s);
-  ROTATE(z);
-
-#undef ROTATE
+void rotate_active_block(block::direction::rotate_direction d) {
+  active_block_direction.rotate(d);
 }
 
 namespace test {
