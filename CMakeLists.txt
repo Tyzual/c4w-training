@@ -21,6 +21,8 @@ set(C4W_SRC
     src/graph/render.h
     src/graph/matrix_render.h
     src/graph/matrix_render.cpp
+    src/input/input.h
+    src/input/input.cpp
 )
 
 add_executable(c4wt ${C4W_SRC})

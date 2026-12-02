@@ -51,6 +51,7 @@ void render_playground() {
   }
 }
 
+// BLOCK core::block::data::{t, i, o, s, z, l, j}::data_type
 template <typename BLOCK> void render_tile(const BLOCK &block) {
   for (int i = 0; i < block.size(); ++i) {
     const auto &row = block[i]; /* 横行*/

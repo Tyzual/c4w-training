@@ -2,6 +2,7 @@
 #include "core/block.h"
 #include "core/playground.h"
 #include "graph/render.h"
+#include "input/input.h"
 
 int main(void) {
   InitWindow(c4wt::constant::SCREEN_WIDTH, c4wt::constant::SCREEN_HEIGHT,
@@ -33,6 +34,7 @@ int main(void) {
   };
   add_shape();
   while (!WindowShouldClose()) {
+    c4wt::input::handle_input();
     ++counter;
     if (counter >= 2 * c4wt::constant::FPS) {
       ++direct;

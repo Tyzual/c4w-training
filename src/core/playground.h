@@ -60,6 +60,7 @@ private:
 // 游戏中只显示下20格
 // 所以y轴初始坐标为22
 // （显示区域外的）左上角为（0,0）
+// BLOCK_DATA block::data::{i, o, t, s, z, j, l} 
 template <typename BLOCK_DATA> Vector2 get_init_position() {
   if constexpr (BLOCK_DATA::DIM == 2) {
     // o block
