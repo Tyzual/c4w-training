@@ -62,6 +62,10 @@ template <typename BLOCK> void render_tile(const BLOCK &block) {
         if (pos_x < 0 || pos_y < 0) {
           continue;
         }
+        if (pos_x >= core::matrix::WIDTH ||
+            pos_y >= core::matrix::VISIBLE_HEIGHT) {
+          continue;
+        }
         auto top_left_x_pixel =
             matrix_top_left_pixel.x + pos_x * tile_len_pixel;
         auto top_left_y_pixel =

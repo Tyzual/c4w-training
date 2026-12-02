@@ -267,7 +267,7 @@ struct i {
 };
 } // namespace data
 
-template <data::block_type _>
+template <data::block_type>
 struct to_block_data{};
 
 template<> struct to_block_data<data::block_type::i> {

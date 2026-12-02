@@ -12,7 +12,7 @@ static float key_pressed_duration = 0;
 // seconds
 constexpr float MOVE_THRSHOLD = 0.1;
 constexpr float FIST_LOCK_THRESHOLD = 0.3;
-float move_threshold = FIST_LOCK_THRESHOLD;
+static float move_threshold = FIST_LOCK_THRESHOLD;
 
 static bool first_locked = false;
 
@@ -41,19 +41,19 @@ void handle_input() {
         first_locked = true;
       }
       if (is_left_key_down) {
-        --core::matrix::active_block_pos_x;
+        move_active_block(core::matrix::move_direction::left);
       } else if (is_right_key_down) {
-        ++core::matrix::active_block_pos_x;
+        move_active_block(core::matrix::move_direction::right);
       }
     }
   }
 
   if (is_left_key_pressed) {
-    --core::matrix::active_block_pos_x;
+    move_active_block(core::matrix::move_direction::left);
   }
 
   if (is_right_key_pressed) {
-    ++core::matrix::active_block_pos_x;
+    move_active_block(core::matrix::move_direction::right);
   }
 }
 } // namespace input
