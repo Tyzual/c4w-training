@@ -47,7 +47,7 @@ int main(void) {
         add_shape();
       } else {
         c4wt::core::matrix::rotate_active_block(
-            c4wt::core::block::direction::rotate_direction::clock_wise);
+            c4wt::core::block::direction::rotate_direction::counter_clock_wise);
       }
       counter = 0;
     }

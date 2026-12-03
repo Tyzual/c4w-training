@@ -91,14 +91,13 @@ template <typename BLOCK> bool try_move(const BLOCK &block, move_direction d) {
   default:
     break;
   }
-  if (!collision_detection(block, core::matrix::active_block_pos_x + delta_x,
-                           core::matrix::active_block_pos_y.to_top_idx() +
-                               delta_y)) {
+  if (!collision_detection(block, active_block_pos_x + delta_x,
+                           active_block_pos_y.to_top_idx() + delta_y)) {
     return false;
   }
-  core::matrix::active_block_pos_x += delta_x;
+  active_block_pos_x += delta_x;
   if (delta_y) {
-    --core::matrix::active_block_pos_y;
+    --active_block_pos_y;
   }
   return true;
 }
@@ -125,8 +124,63 @@ bool move_active_block(move_direction direction) {
   return false;
 }
 
-void rotate_active_block(block::direction::rotate_direction d) {
-  active_block_direction.rotate(d);
+// BLOCK core::block::data::{t, i, o, s, z, l, j}::data_type
+// BLOCK 为旋转之后的形状
+template <typename BLOCK, int wall_kick_map_idx>
+bool try_rotate(const BLOCK &block, const block::direction &from,
+                const block::direction &to) {
+  // const auto &candidate_position =
+  //     block::wall_kick_map<wall_kick_map_idx>::map[std::make_pair(from, to)];
+  if (const auto it = block::wall_kick_map<wall_kick_map_idx>::map.find(
+          std::make_pair(from, to));
+      it != block::wall_kick_map<wall_kick_map_idx>::map.end()) {
+
+    // it->second
+    // 右为x轴正方向
+    // 上为y轴正方向
+    // ground 左上角为(0, 0), visible 左上角为(20, 0)
+    // 右为X轴正方向，下为Y轴正方向
+    for (const auto &candidate_position : it->second) {
+      const auto pos_x = active_block_pos_x + candidate_position.first;
+      const auto pos_y =
+          active_block_pos_y.to_top_idx() - candidate_position.second;
+      if (collision_detection(block, pos_x, pos_y)) {
+        active_block_pos_x = pos_x;
+        active_block_pos_y.set_top_idx(pos_y);
+        active_block_direction = to;
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+bool rotate_active_block(block::direction::rotate_direction d) {
+  auto target_direction = active_block_direction;
+  target_direction.rotate(d);
+
+#define CASE(B_TYPE)                                                           \
+  case block::data::block_type::B_TYPE: {                                      \
+    return try_rotate<typename block::to_block_data<                           \
+                          block::data::block_type::B_TYPE>::type::data_type,   \
+                      block::to_block_data<block::data::block_type::B_TYPE>::  \
+                          type::WALL_KICK_TABLE_IDX>(                          \
+        block::to_block_data<                                                  \
+            block::data::block_type::B_TYPE>::type::data[target_direction],    \
+        active_block_direction, target_direction);                             \
+  }
+
+  switch (active_block_type) {
+    CASE(i);
+    CASE(t);
+    CASE(s);
+    CASE(z);
+    CASE(l);
+    CASE(j);
+    // o 不能旋转
+  }
+#undef CASE
+  return false;
 }
 
 namespace test {

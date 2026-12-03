@@ -33,6 +33,11 @@ public:
     return VISIBLE_HEIGHT - 1 - idx_btm_;
   }
 
+  constexpr bottom_idx &set_top_idx(uint32_t idx_top) {
+    idx_btm_ = 39 - idx_top;
+    return *this;
+  }
+
   constexpr bottom_idx &operator=(int32_t idx_btm) {
     idx_btm = idx_btm_;
     return *this;
@@ -90,7 +95,7 @@ enum class move_direction {
 };
 
 bool move_active_block(move_direction direction);
-void rotate_active_block(block::direction::rotate_direction d);
+bool rotate_active_block(block::direction::rotate_direction d);
 
 template <core::block::data::block_type type>
 const typename block::to_block_data<type>::type::data_type &get_active_block() {

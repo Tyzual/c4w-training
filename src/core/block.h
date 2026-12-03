@@ -267,34 +267,33 @@ struct i {
 };
 } // namespace data
 
-template <data::block_type>
-struct to_block_data{};
+template <data::block_type> struct to_block_data {};
 
-template<> struct to_block_data<data::block_type::i> {
+template <> struct to_block_data<data::block_type::i> {
   using type = data::i;
 };
 
-template<> struct to_block_data<data::block_type::o> {
+template <> struct to_block_data<data::block_type::o> {
   using type = data::o;
 };
 
-template<> struct to_block_data<data::block_type::t> {
+template <> struct to_block_data<data::block_type::t> {
   using type = data::t;
 };
 
-template<> struct to_block_data<data::block_type::s> {
+template <> struct to_block_data<data::block_type::s> {
   using type = data::s;
 };
 
-template<> struct to_block_data<data::block_type::z> {
+template <> struct to_block_data<data::block_type::z> {
   using type = data::z;
 };
 
-template<> struct to_block_data<data::block_type::l> {
+template <> struct to_block_data<data::block_type::l> {
   using type = data::l;
 };
 
-template<> struct to_block_data<data::block_type::j> {
+template <> struct to_block_data<data::block_type::j> {
   using type = data::j;
 };
 
@@ -307,6 +306,13 @@ public:
 
   explicit constexpr direction(uint8_t s = 0) : s_(s) {}
   operator uint8_t() const { return s_; }
+
+  direction &operator=(const direction &rhs) {
+    if (this != &rhs) {
+      s_ = rhs.s_;
+    }
+    return *this;
+  }
 
   direction next_clock_wise() const { return operator+(1); }
 
@@ -353,6 +359,8 @@ private:
 
 // 没有踢墙表的方块
 // 哪个方块没有踢墙表呢，好难猜啊
+// 右为x轴正方向
+// 上为y轴正方向
 template <uint8_t wall_kick_idx> struct wall_kick_map {};
 
 // j l s t z 方块踢墙表
@@ -391,7 +399,7 @@ template <> struct wall_kick_map<1> {
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(-1, -1),
             std::make_pair(0, 2), std::make_pair(-1, 2)}},
           // 0->L
-          {std::make_pair(direction(3), direction(0)),
+          {std::make_pair(direction(0), direction(3)),
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(1, 1),
             std::make_pair(0, -2), std::make_pair(1, -2)}},
   };
@@ -433,7 +441,7 @@ template <> struct wall_kick_map<2> {
            {std::make_pair(0, 0), std::make_pair(1, 0), std::make_pair(-2, 0),
             std::make_pair(1, -2), std::make_pair(-2, 1)}},
           // 0->L
-          {std::make_pair(direction(3), direction(0)),
+          {std::make_pair(direction(0), direction(3)),
            {std::make_pair(0, 0), std::make_pair(-1, 0), std::make_pair(2, 0),
             std::make_pair(-1, 2), std::make_pair(2, -1)}},
   };
