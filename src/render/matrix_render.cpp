@@ -118,7 +118,7 @@ void render_ghost() {
         ghost_pos_x, ghost_pos_y, ghost_color);                                \
   } break;
 
-  static constexpr Color ghost_color = {0, 0, 0, 70};
+  static constexpr Color ghost_color = {0, 0, 0, 60};
   switch (core::matrix::active_block_type) {
     CASE(i);
     CASE(o);

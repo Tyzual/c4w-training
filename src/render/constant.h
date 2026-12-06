@@ -18,7 +18,6 @@ constexpr int32_t matrix_height_pixel =
 
 constexpr int32_t candidate_block_len_pixel =
     static_cast<float>(tile_len_pixel) * 2.5f;
-constexpr int32_t candidate_block_len_pixel_padding = 5;
 
 constexpr uint8_t render_candidate_block_cnt = 6;
 

@@ -10,8 +10,8 @@ namespace input {
 static float key_pressed_duration = 0;
 
 // seconds
-constexpr float MOVE_THRSHOLD = 0.1;
-constexpr float FIST_LOCK_THRESHOLD = 0.3;
+constexpr float MOVE_THRSHOLD = 0.05;
+constexpr float FIST_LOCK_THRESHOLD = 0.15;
 static float move_threshold = FIST_LOCK_THRESHOLD;
 
 static bool first_locked = false;
