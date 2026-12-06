@@ -9,6 +9,7 @@ int main(void) {
              c4wt::constant::PROJECT_NAME);
   SetTargetFPS(c4wt::constant::FPS);
   c4wt::core::matrix::init();
+  c4wt::render::init();
   while (!WindowShouldClose()) {
     c4wt::input::handle_input();
     c4wt::render::render();

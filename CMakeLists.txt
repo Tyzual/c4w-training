@@ -19,6 +19,7 @@ set(C4W_SRC
     src/core/block.h
     src/constant/constant.h
     src/render/render.h
+    src/render/render.cpp
     src/render/constant.h
     src/render/matrix_render.h
     src/render/matrix_render.cpp

@@ -115,9 +115,10 @@ void render_ghost() {
         core::block::data::block_type::B_TYPE>::type::data_type>(              \
         core::matrix::get_active_block<                                        \
             core::block::data::block_type::B_TYPE>(),                          \
-        ghost_pos_x, ghost_pos_y, LIGHTGRAY);                                  \
+        ghost_pos_x, ghost_pos_y, ghost_color);                                \
   } break;
 
+  static constexpr Color ghost_color = {0, 0, 0, 70};
   switch (core::matrix::active_block_type) {
     CASE(i);
     CASE(o);
@@ -129,7 +130,7 @@ void render_ghost() {
   }
 
 #undef CASE
-} // namespace render
+}
 
 } // namespace render
 } // namespace c4wt

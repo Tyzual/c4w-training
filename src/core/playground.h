@@ -1,11 +1,11 @@
 #pragma once
 
-#include "core/block.h"
 #include <array>
 #include <cstdint>
-#include <type_traits>
 #include <utility>
-#include <variant>
+
+#include "constant/constant.h"
+#include "core/block.h"
 
 #include "raylib.h"
 
@@ -89,6 +89,10 @@ extern bottom_idx active_block_pos_y;
 extern block::direction active_block_direction;
 extern block::data::block_type active_block_type;
 
+extern std::array<block::data::block_type, constant::CANDIDATE_BLOCK_CNT>
+    candidate_block;
+extern uint8_t active_block_idx;
+
 enum class move_direction {
   left,
   right,
@@ -107,7 +111,7 @@ const typename block::to_block_data<type>::type::data_type &get_active_block() {
 bool init();
 
 void down_freeze();
-void get_ghost_position(int32_t& ghost_pos_x, bottom_idx& ghost_pos_y);
+void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y);
 
 namespace test {
 void fill_matrix();

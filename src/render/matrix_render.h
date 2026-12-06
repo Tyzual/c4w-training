@@ -11,11 +11,6 @@ namespace render {
 constexpr int32_t dash_size = 10;
 constexpr int32_t space_size = 10;
 
-constexpr Vector2 matrix_top_left_pixel{
-    constant::SCREEN_WIDTH / 2 - matrix_width_pixel / 2, padding_pixel};
-
-constexpr Vector2 matrix_size_pixel{matrix_width_pixel, matrix_height_pixel};
-
 void render_background();
 void render_playground();
 void render_active_block();

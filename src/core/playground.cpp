@@ -188,9 +188,9 @@ bool rotate_active_block(block::direction::rotate_direction d) {
   return false;
 }
 
-static std::array<block::data::block_type, constant::CANDIDATE_BLOCK_CNT>
+std::array<block::data::block_type, constant::CANDIDATE_BLOCK_CNT>
     candidate_block;
-static uint8_t active_block_idx = 0;
+uint8_t active_block_idx = 0;
 
 static std::random_device rd;
 

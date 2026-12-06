@@ -1,7 +1,6 @@
 #pragma once
 #include <array>
 #include <cstdint>
-#include <cstdio>
 #include <map>
 #include <utility>
 
@@ -11,14 +10,15 @@ namespace block {
 
 namespace data {
 
-enum class block_type {
-  i, // 0
-  o, // 1
-  t, // 2
-  j, // 3
-  l, // 4
-  s, // 5
-  z, // 6
+enum class block_type : uint8_t {
+  i = 0, // 0
+  o,     // 1
+  t,     // 2
+  j,     // 3
+  l,     // 4
+  s,     // 5
+  z,     // 6
+  MAX,
 };
 
 constexpr static uint8_t MAX_STAT = 4;
