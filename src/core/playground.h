@@ -86,8 +86,6 @@ extern bottom_idx active_block_pos_y;
 extern block::direction active_block_direction;
 extern block::data::block_type active_block_type;
 
-void add_block(block::data::block_type block_type);
-
 enum class move_direction {
   left,
   right,
@@ -96,11 +94,16 @@ enum class move_direction {
 
 bool move_active_block(move_direction direction);
 bool rotate_active_block(block::direction::rotate_direction d);
+bool add_active_block();
 
 template <core::block::data::block_type type>
 const typename block::to_block_data<type>::type::data_type &get_active_block() {
   return block::to_block_data<type>::type::data[active_block_direction];
 }
+
+bool init();
+
+void down_freeze();
 
 namespace test {
 void fill_matrix();

@@ -1,5 +1,8 @@
 #include "core/playground.h"
+#include "constant/constant.h"
 
+#include <algorithm>
+#include <random>
 #include <stdexcept>
 
 namespace c4wt {
@@ -106,7 +109,7 @@ bool move_active_block(move_direction direction) {
 
 #define CASE(B_TYPE)                                                           \
   case block::data::block_type::B_TYPE: {                                      \
-    return try_move(get_active_block<core::block::data::block_type::B_TYPE>(), \
+    return try_move(get_active_block<block::data::block_type::B_TYPE>(),       \
                     direction);                                                \
   } break;
 
@@ -181,6 +184,119 @@ bool rotate_active_block(block::direction::rotate_direction d) {
   }
 #undef CASE
   return false;
+}
+
+static std::array<block::data::block_type, constant::CANDIDATE_BLOCK_CNT>
+    candidate_block;
+static uint8_t active_block_idx = 0;
+
+static std::random_device rd;
+
+bool add_active_block() {
+  printf("candidate list:\n");
+  for (const auto &b : candidate_block) {
+    printf("%d ", static_cast<int>(b));
+  }
+  printf("\n current idx:%d\n", active_block_idx);
+  add_block(candidate_block[active_block_idx]);
+  ++active_block_idx;
+  if (active_block_idx == constant::BLOCK_CNT) {
+    std::shuffle(candidate_block.begin(),
+                 candidate_block.begin() + constant::BLOCK_CNT,
+                 std::mt19937(rd()));
+  } else if (active_block_idx == constant::CANDIDATE_BLOCK_CNT) {
+    active_block_idx = 0;
+    std::shuffle(candidate_block.begin() + constant::BLOCK_CNT,
+                 candidate_block.end(), std::mt19937(rd()));
+  }
+  for (int i = 0; i < 3; ++i) {
+    move_active_block(move_direction::down);
+  }
+
+  return true;
+}
+
+bool init() {
+  for (int i = 0; i < candidate_block.size(); ++i) {
+    candidate_block[i] =
+        static_cast<block::data::block_type>(i % constant::BLOCK_CNT);
+  }
+  std::shuffle(candidate_block.begin(),
+               candidate_block.begin() + constant::BLOCK_CNT,
+               std::mt19937(rd()));
+  std::shuffle(candidate_block.begin() + constant::BLOCK_CNT,
+               candidate_block.end(), std::mt19937(rd()));
+
+  return add_active_block();
+}
+
+// BLOCK core::block::data::{t, i, o, s, z, l, j}::data_type
+template <typename BLOCK> void freeze_active_block_impl(const BLOCK &block) {
+  const auto active_block_pos_y_top_idx = active_block_pos_y.to_top_idx();
+  for (int i = 0; i < block.size(); ++i) {
+    const auto &row = block[i]; /* 横行*/
+    for (int j = 0; j < row.size(); ++j) {
+      if (row[j].dot_) {
+        const auto pos_x = active_block_pos_x + j;
+        const auto pos_y = active_block_pos_y_top_idx + i;
+        ground_[pos_y][pos_x] = row[j];
+      }
+    }
+  }
+}
+
+void freeze_active_block() {
+#define CASE(B_TYPE)                                                           \
+  case block::data::block_type::B_TYPE: {                                      \
+    freeze_active_block_impl(                                                  \
+        get_active_block<block::data::block_type::B_TYPE>());                  \
+  } break;
+
+  switch (active_block_type) {
+    CASE(i);
+    CASE(o);
+    CASE(t);
+    CASE(j);
+    CASE(l);
+    CASE(s);
+    CASE(z);
+  default:
+    break;
+  }
+
+#undef CASE
+}
+
+// 消行逻辑
+// ground 左上角(0, 0)
+static void clean_play_ground() {
+  uint8_t clear_line_cnt = 0;
+  bool current_line_cleard = true;
+  for (int i = ground_.size() - 1; i >= 0; --i) {
+    current_line_cleard = true;
+    auto &row = ground_[i];
+    for (int j = 0; j < row.size(); ++j) {
+      if (!row[j].dot_) {
+        current_line_cleard = false;
+        break;
+      }
+    }
+    if (current_line_cleard) {
+      ++clear_line_cnt;
+    } else {
+      if (clear_line_cnt != 0)
+        ground_[i + clear_line_cnt] = ground_[i];
+    }
+  }
+}
+
+void down_freeze() {
+  while (move_active_block(move_direction::down)) {
+    ;
+  }
+  freeze_active_block();
+  clean_play_ground();
+  core::matrix::add_active_block();
 }
 
 namespace test {

@@ -8,6 +8,8 @@ constexpr uint32_t SCREEN_WIDTH = 1600;
 constexpr uint32_t SCREEN_HEIGHT = 900;
 constexpr char PROJECT_NAME[] = "c4wt";
 constexpr uint32_t FPS = 120;
+constexpr uint32_t BLOCK_CNT = 7;
+constexpr uint32_t CANDIDATE_BLOCK_CNT = 2 * BLOCK_CNT;
 } // namespace constant
 
 } // namespace c4wt

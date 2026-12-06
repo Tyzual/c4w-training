@@ -12,13 +12,13 @@ namespace block {
 namespace data {
 
 enum class block_type {
-  i,
-  o,
-  t,
-  j,
-  l,
-  s,
-  z,
+  i, // 0
+  o, // 1
+  t, // 2
+  j, // 3
+  l, // 4
+  s, // 5
+  z, // 6
 };
 
 constexpr static uint8_t MAX_STAT = 4;

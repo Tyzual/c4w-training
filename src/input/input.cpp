@@ -19,19 +19,25 @@ static bool first_locked = false;
 void handle_input() {
   const bool is_left_key_pressed = IsKeyPressed(KEY_A);
   const bool is_right_key_pressed = IsKeyPressed(KEY_D);
+  const bool is_j_key_pressed = IsKeyPressed(KEY_J);
+  const bool is_k_key_pressed = IsKeyPressed(KEY_K);
+  const bool is_s_key_pressed = IsKeyPressed(KEY_S);
+  const bool is_space_pressed = IsKeyPressed(KEY_SPACE);
   const bool is_left_key_down = IsKeyDown(KEY_A);
   const bool is_right_key_down = IsKeyDown(KEY_D);
+  const bool is_s_key_down = IsKeyDown(KEY_S);
 
   const bool is_left_key_released = IsKeyReleased(KEY_A);
   const bool is_right_key_released = IsKeyReleased(KEY_D);
+  const bool is_s_key_released = IsKeyReleased(KEY_S);
 
-  if (is_left_key_released || is_right_key_released) {
+  if (is_left_key_released || is_right_key_released || is_s_key_released) {
     key_pressed_duration = 0;
     first_locked = false;
     move_threshold = FIST_LOCK_THRESHOLD;
   }
 
-  if (is_left_key_down || is_right_key_down) {
+  if (is_left_key_down || is_right_key_down || is_s_key_down) {
     key_pressed_duration += GetFrameTime();
 
     if (key_pressed_duration >= move_threshold) {
@@ -44,6 +50,8 @@ void handle_input() {
         move_active_block(core::matrix::move_direction::left);
       } else if (is_right_key_down) {
         move_active_block(core::matrix::move_direction::right);
+      } else if (is_s_key_down) {
+        move_active_block(core::matrix::move_direction::down);
       }
     }
   }
@@ -54,6 +62,25 @@ void handle_input() {
 
   if (is_right_key_pressed) {
     move_active_block(core::matrix::move_direction::right);
+  }
+
+  if (is_s_key_pressed) {
+    if (!move_active_block(core::matrix::move_direction::down)) {
+      core::matrix::down_freeze();
+    }
+  }
+
+  if (is_j_key_pressed) {
+    core::matrix::rotate_active_block(
+        core::block::direction::rotate_direction::clock_wise);
+  }
+  if (is_k_key_pressed) {
+    core::matrix::rotate_active_block(
+        core::block::direction::rotate_direction::counter_clock_wise);
+  }
+
+  if (is_space_pressed) {
+    core::matrix::down_freeze();
   }
 }
 } // namespace input
