@@ -78,7 +78,9 @@ bool collision_detection(const BLOCK &block, int block_pos_x, int block_pos_y) {
 // BLOCK core::block::data::{t, i, o, s, z, l, j}::data_type
 // ground 左上角为(0, 0), visible 左上角为(20, 0)
 // 右为X轴正方向，下为Y轴正方向
-template <typename BLOCK> bool try_move(const BLOCK &block, move_direction d) {
+template <typename BLOCK>
+bool try_move(const BLOCK &block, move_direction d, int32_t &pos_x_after_move,
+              bottom_idx &pos_y_after_move) {
   int delta_x = 0;
   int delta_y = 0;
   switch (d) {
@@ -94,13 +96,13 @@ template <typename BLOCK> bool try_move(const BLOCK &block, move_direction d) {
   default:
     break;
   }
-  if (!collision_detection(block, active_block_pos_x + delta_x,
-                           active_block_pos_y.to_top_idx() + delta_y)) {
+  if (!collision_detection(block, pos_x_after_move + delta_x,
+                           pos_y_after_move.to_top_idx() + delta_y)) {
     return false;
   }
-  active_block_pos_x += delta_x;
+  pos_x_after_move += delta_x;
   if (delta_y) {
-    --active_block_pos_y;
+    --pos_y_after_move;
   }
   return true;
 }
@@ -110,7 +112,7 @@ bool move_active_block(move_direction direction) {
 #define CASE(B_TYPE)                                                           \
   case block::data::block_type::B_TYPE: {                                      \
     return try_move(get_active_block<block::data::block_type::B_TYPE>(),       \
-                    direction);                                                \
+                    direction, active_block_pos_x, active_block_pos_y);        \
   } break;
 
   switch (active_block_type) {
@@ -193,11 +195,6 @@ static uint8_t active_block_idx = 0;
 static std::random_device rd;
 
 bool add_active_block() {
-  printf("candidate list:\n");
-  for (const auto &b : candidate_block) {
-    printf("%d ", static_cast<int>(b));
-  }
-  printf("\n current idx:%d\n", active_block_idx);
   add_block(candidate_block[active_block_idx]);
   ++active_block_idx;
   if (active_block_idx == constant::BLOCK_CNT) {
@@ -297,6 +294,27 @@ void down_freeze() {
   freeze_active_block();
   clean_play_ground();
   core::matrix::add_active_block();
+}
+
+void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y) {
+#define CASE(B_TYPE)                                                           \
+  case block::data::block_type::B_TYPE: {                                      \
+    while (try_move(get_active_block<block::data::block_type::B_TYPE>(),       \
+                    move_direction::down, ghost_pos_x, ghost_pos_y)) {         \
+      ;                                                                        \
+    }                                                                          \
+  } break;
+
+  switch (active_block_type) {
+    CASE(i);
+    CASE(o);
+    CASE(t);
+    CASE(j);
+    CASE(l);
+    CASE(s);
+    CASE(z);
+  }
+#undef CASE
 }
 
 namespace test {

@@ -45,20 +45,22 @@ void render_playground() {
         top_left.y =
             matrix_top_left_pixel.y + to_visible_idx(y) * tile_len_pixel;
         DrawRectangle(top_left.x, top_left.y, tile_len_pixel, tile_len_pixel,
-                      GRAY);
+                      DARKGRAY);
       }
     }
   }
 }
 
 // BLOCK core::block::data::{t, i, o, s, z, l, j}::data_type
-template <typename BLOCK> void render_tile(const BLOCK &block) {
+template <typename BLOCK>
+void render_tile(const BLOCK &block, int32_t block_pos_x,
+                 const core::matrix::bottom_idx &block_pos_y, Color color) {
   for (int i = 0; i < block.size(); ++i) {
     const auto &row = block[i]; /* 横行*/
     for (int j = 0; j < row.size(); ++j) {
       if (row[j].dot_) {
-        auto pos_x = core::matrix::active_block_pos_x + j;
-        auto pos_y = core::matrix::active_block_pos_y.to_visible_top_idx() + i;
+        auto pos_x = block_pos_x + j;
+        auto pos_y = block_pos_y.to_visible_top_idx() + i;
         if (pos_x < 0 || pos_y < 0) {
           continue;
         }
@@ -71,7 +73,7 @@ template <typename BLOCK> void render_tile(const BLOCK &block) {
         auto top_left_y_pixel =
             matrix_top_left_pixel.y + pos_y * tile_len_pixel;
         DrawRectangle(top_left_x_pixel, top_left_y_pixel, tile_len_pixel,
-                      tile_len_pixel, BLACK);
+                      tile_len_pixel, color);
       }
     }
   }
@@ -84,7 +86,9 @@ void render_active_block() {
     render_tile<typename core::block::to_block_data<                           \
         core::block::data::block_type::B_TYPE>::type::data_type>(              \
         core::matrix::get_active_block<                                        \
-            core::block::data::block_type::B_TYPE>());                         \
+            core::block::data::block_type::B_TYPE>(),                          \
+        core::matrix::active_block_pos_x, core::matrix::active_block_pos_y,    \
+        BLACK);                                                                \
   } break;
 
   switch (core::matrix::active_block_type) {
@@ -99,6 +103,33 @@ void render_active_block() {
 
 #undef CASE
 }
+
+void render_ghost() {
+  auto ghost_pos_x = core::matrix::active_block_pos_x;
+  auto ghost_pos_y = core::matrix::active_block_pos_y;
+  core::matrix::get_ghost_position(ghost_pos_x, ghost_pos_y);
+
+#define CASE(B_TYPE)                                                           \
+  case core::block::data::block_type::B_TYPE: {                                \
+    render_tile<typename core::block::to_block_data<                           \
+        core::block::data::block_type::B_TYPE>::type::data_type>(              \
+        core::matrix::get_active_block<                                        \
+            core::block::data::block_type::B_TYPE>(),                          \
+        ghost_pos_x, ghost_pos_y, LIGHTGRAY);                                  \
+  } break;
+
+  switch (core::matrix::active_block_type) {
+    CASE(i);
+    CASE(o);
+    CASE(t);
+    CASE(j);
+    CASE(l);
+    CASE(s);
+    CASE(z);
+  }
+
+#undef CASE
+} // namespace render
 
 } // namespace render
 } // namespace c4wt

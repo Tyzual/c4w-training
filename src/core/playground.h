@@ -28,6 +28,9 @@ public:
   static constexpr bottom_idx from_top_idx(int32_t idx_top);
   constexpr bottom_idx(int32_t idx_btm = 0) : idx_btm_(idx_btm) {}
 
+  constexpr bottom_idx(const bottom_idx &rhs) = default;
+  constexpr bottom_idx &operator=(const bottom_idx &rhs) = default;
+
   constexpr int32_t to_top_idx() const { return HEIGHT - 1 - idx_btm_; }
   constexpr int32_t to_visible_top_idx() const {
     return VISIBLE_HEIGHT - 1 - idx_btm_;
@@ -39,7 +42,7 @@ public:
   }
 
   constexpr bottom_idx &operator=(int32_t idx_btm) {
-    idx_btm = idx_btm_;
+    idx_btm_ = idx_btm;
     return *this;
   }
 
@@ -104,6 +107,7 @@ const typename block::to_block_data<type>::type::data_type &get_active_block() {
 bool init();
 
 void down_freeze();
+void get_ghost_position(int32_t& ghost_pos_x, bottom_idx& ghost_pos_y);
 
 namespace test {
 void fill_matrix();

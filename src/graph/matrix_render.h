@@ -25,11 +25,13 @@ constexpr Vector2 matrix_size_pixel{matrix_width_pixel, matrix_height_pixel};
 void render_background();
 void render_playground();
 void render_active_block();
+void render_ghost();
 
 inline void render_matrix() {
   render_background();
   render_playground();
   render_active_block();
+  render_ghost();
 }
 
 } // namespace render
