@@ -18,9 +18,10 @@ set(C4W_SRC
     src/core/playground.cpp
     src/core/block.h
     src/constant/constant.h
-    src/graph/render.h
-    src/graph/matrix_render.h
-    src/graph/matrix_render.cpp
+    src/render/render.h
+    src/render/constant.h
+    src/render/matrix_render.h
+    src/render/matrix_render.cpp
     src/input/input.h
     src/input/input.cpp
 )
