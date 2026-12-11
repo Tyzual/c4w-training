@@ -336,30 +336,6 @@ void hold() {
     add_active_block();
   }
 }
-
-namespace test {
-void fill_matrix() {
-  {
-    bottom_idx b(1);
-    for (int i = 0; i < 4; ++i) {
-      ground_[b.to_top_idx()][i].dot_ = 1;
-    }
-  }
-
-  {
-    bottom_idx b(19);
-    for (int i = 0; i < 2; ++i) {
-      ground_[b.to_top_idx()][i].dot_ = 1;
-    }
-  }
-  {
-    bottom_idx b(19);
-    for (int i = 0; i < 2; ++i) {
-      ground_[b.to_top_idx()][i + 8].dot_ = 1;
-    }
-  }
-}
-} // namespace test
 } // namespace matrix
 } // namespace core
 } // namespace c4wt

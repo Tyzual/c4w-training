@@ -116,10 +116,6 @@ void down_freeze();
 void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y);
 void hold();
 
-namespace test {
-void fill_matrix();
-} // namespace test
-
 }; // namespace matrix
 } // namespace core
 } // namespace c4wt
