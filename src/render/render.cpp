@@ -80,21 +80,43 @@ void render_candidate_block() {
   constexpr Vector2 size{candidate_block_len_pixel, candidate_block_len_pixel};
 
   constexpr float padding_x = 20;
+  constexpr float padding_y = 20;
+  constexpr int font_size = 40;
 
+  DrawText("Next", matrix_top_left_pixel.x + matrix_size_pixel.x + padding_x,
+           matrix_top_left_pixel.y, font_size, BLACK);
   Vector2 top_left{matrix_top_left_pixel.x + matrix_size_pixel.x + padding_x,
-                   matrix_top_left_pixel.y};
+                   matrix_top_left_pixel.y + padding_y};
 
   for (uint8_t
            i = core::matrix::active_block_idx,
            end = core::matrix::active_block_idx + render_candidate_block_cnt;
        i < end; ++i) {
+    const float scale = ((i == core::matrix::active_block_idx) ? 1.5 : 1);
     auto block =
         core::matrix::candidate_block[i < constant::CANDIDATE_BLOCK_CNT
                                           ? i
                                           : i - constant::CANDIDATE_BLOCK_CNT];
     DrawTextureEx(block_texture[static_cast<size_t>(block)].texture,
-                  {top_left.x, top_left.y}, 0, -1, WHITE);
-    top_left.y += size.y;
+                  {top_left.x, top_left.y}, 0, scale, WHITE);
+    top_left.y +=
+        ((i == core::matrix::active_block_idx) ? size.y * 1.5 : size.y);
+  }
+}
+
+void render_hold_block() {
+
+  constexpr float padding_x = -200;
+  constexpr float padding_y = 30;
+  const auto pos_x = matrix_top_left_pixel.x + padding_x;
+  const auto pos_y = matrix_top_left_pixel.y + padding_y;
+  DrawText("Hold", matrix_top_left_pixel.x + padding_x, matrix_top_left_pixel.y,
+           40, BLACK);
+  if (core::matrix::hold_block_type != core::block::data::block_type::MAX) {
+    DrawTextureEx(
+        block_texture[static_cast<size_t>(core::matrix::hold_block_type)]
+            .texture,
+        {pos_x, pos_y}, 0, 1.5, WHITE);
   }
 }
 

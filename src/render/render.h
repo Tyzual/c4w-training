@@ -10,12 +10,15 @@ namespace render {
 extern void init();
 
 extern void render_candidate_block();
+extern void render_hold_block();
+
 inline void render() {
   BeginDrawing();
   {
     ClearBackground(RAYWHITE);
     render_matrix();
     render_candidate_block();
+    render_hold_block();
   }
   EndDrawing();
 }

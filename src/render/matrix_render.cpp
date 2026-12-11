@@ -99,6 +99,8 @@ void render_active_block() {
     CASE(l);
     CASE(s);
     CASE(z);
+  default: {
+  } break;
   }
 
 #undef CASE
@@ -127,6 +129,8 @@ void render_ghost() {
     CASE(l);
     CASE(s);
     CASE(z);
+  default: {
+  } break;
   }
 
 #undef CASE

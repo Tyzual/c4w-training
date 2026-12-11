@@ -22,6 +22,7 @@ void handle_input() {
   const bool is_j_key_pressed = IsKeyPressed(KEY_J);
   const bool is_k_key_pressed = IsKeyPressed(KEY_K);
   const bool is_s_key_pressed = IsKeyPressed(KEY_S);
+  const bool is_l_key_pressed = IsKeyPressed(KEY_L);
   const bool is_space_pressed = IsKeyPressed(KEY_SPACE);
   const bool is_left_key_down = IsKeyDown(KEY_A);
   const bool is_right_key_down = IsKeyDown(KEY_D);
@@ -81,6 +82,10 @@ void handle_input() {
 
   if (is_space_pressed) {
     core::matrix::down_freeze();
+  }
+
+  if (is_l_key_pressed) {
+    core::matrix::hold();
   }
 }
 } // namespace input

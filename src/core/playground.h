@@ -88,10 +88,12 @@ extern bottom_idx active_block_pos_y;
 
 extern block::direction active_block_direction;
 extern block::data::block_type active_block_type;
+extern block::data::block_type hold_block_type;
 
 extern std::array<block::data::block_type, constant::CANDIDATE_BLOCK_CNT>
     candidate_block;
 extern uint8_t active_block_idx;
+
 
 enum class move_direction {
   left,
@@ -112,6 +114,7 @@ bool init();
 
 void down_freeze();
 void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y);
+void hold();
 
 namespace test {
 void fill_matrix();

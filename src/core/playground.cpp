@@ -16,6 +16,7 @@ bottom_idx active_block_pos_y;
 
 block::direction active_block_direction;
 block::data::block_type active_block_type;
+block::data::block_type hold_block_type = block::data::block_type::MAX;
 
 void add_block(block::data::block_type block_type) {
 
@@ -123,6 +124,8 @@ bool move_active_block(move_direction direction) {
     CASE(l);
     CASE(s);
     CASE(z);
+  default: {
+  } break;
   }
 #undef CASE
 
@@ -183,6 +186,8 @@ bool rotate_active_block(block::direction::rotate_direction d) {
     CASE(l);
     CASE(j);
     // o 不能旋转
+  default: {
+  } break;
   }
 #undef CASE
   return false;
@@ -313,8 +318,23 @@ void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y) {
     CASE(l);
     CASE(s);
     CASE(z);
+  default: {
+  } break;
   }
 #undef CASE
+}
+
+void hold() {
+  auto current_hold_block_type = hold_block_type;
+  hold_block_type = active_block_type;
+  if (current_hold_block_type != block::data::block_type::MAX) {
+    add_block(current_hold_block_type);
+    for (int i = 0; i < 3; ++i) {
+      move_active_block(move_direction::down);
+    }
+  } else {
+    add_active_block();
+  }
 }
 
 namespace test {
