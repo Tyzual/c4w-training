@@ -21,27 +21,29 @@ static float move_threshold = FIST_LOCK_THRESHOLD;
 static bool first_locked = false;
 
 void handle_input() {
-  const bool is_left_key_pressed = IsKeyPressed(
+  const bool left_key_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_left)]);
-  const bool is_right_key_pressed = IsKeyPressed(
+  const bool right_key_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_right)]);
-  const bool is_j_key_pressed =
+  const bool rotate_clock_wite_key_pressed =
       IsKeyPressed(key_config::key_map[static_cast<uint8_t>(
           key_config::key::rotate_clock_wise)]);
-  const bool is_k_key_pressed =
+  const bool rotate_conter_clock_wite_key_pressed =
       IsKeyPressed(key_config::key_map[static_cast<uint8_t>(
           key_config::key::rotate_counter_clock_wise)]);
-  const bool is_s_key_pressed = IsKeyPressed(
+  const bool reset_key_pressed = IsKeyPressed(
+      key_config::key_map[static_cast<uint8_t>(key_config::key::reset)]);
+  const bool move_down_key_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_down)]);
-  const bool is_l_key_pressed = IsKeyPressed(
+  const bool hold_key_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::hold)]);
-  const bool is_space_pressed = IsKeyPressed(
+  const bool move_bottm_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_bottom)]);
-  const bool is_left_key_down = IsKeyDown(
+  const bool left_key_down = IsKeyDown(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_left)]);
-  const bool is_right_key_down = IsKeyDown(
+  const bool right_key_down = IsKeyDown(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_right)]);
-  const bool is_s_key_down = IsKeyDown(
+  const bool move_down_key_down = IsKeyDown(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_down)]);
 
   const bool is_left_key_released = IsKeyReleased(KEY_A);
@@ -54,7 +56,7 @@ void handle_input() {
     move_threshold = FIST_LOCK_THRESHOLD;
   }
 
-  if (is_left_key_down || is_right_key_down || is_s_key_down) {
+  if (left_key_down || right_key_down || move_down_key_down) {
     key_pressed_duration += GetFrameTime();
 
     if (key_pressed_duration >= move_threshold) {
@@ -63,51 +65,55 @@ void handle_input() {
         move_threshold = MOVE_THRSHOLD;
         first_locked = true;
       }
-      if (is_left_key_down) {
+      if (left_key_down) {
         move_active_block(core::matrix::move_direction::left);
-      } else if (is_right_key_down) {
+      } else if (right_key_down) {
         move_active_block(core::matrix::move_direction::right);
-      } else if (is_s_key_down) {
+      } else if (move_down_key_down) {
         move_active_block(core::matrix::move_direction::down);
       }
     }
   }
 
-  if (is_left_key_pressed) {
+  if (left_key_pressed) {
     move_active_block(core::matrix::move_direction::left);
   }
 
-  if (is_right_key_pressed) {
+  if (right_key_pressed) {
     move_active_block(core::matrix::move_direction::right);
   }
 
-  if (is_s_key_pressed) {
+  if (move_down_key_pressed) {
     if (!move_active_block(core::matrix::move_direction::down)) {
       core::matrix::down_freeze();
     }
   }
 
-  if (is_j_key_pressed) {
+  if (rotate_clock_wite_key_pressed) {
     core::matrix::rotate_active_block(
         core::block::direction::rotate_direction::clock_wise);
   }
-  if (is_k_key_pressed) {
+  if (rotate_conter_clock_wite_key_pressed) {
     core::matrix::rotate_active_block(
         core::block::direction::rotate_direction::counter_clock_wise);
   }
 
-  if (is_space_pressed) {
+  if (move_bottm_pressed) {
     core::matrix::down_freeze();
   }
 
-  if (is_l_key_pressed) {
+  if (hold_key_pressed) {
     core::matrix::hold();
+  }
+
+  if (reset_key_pressed) {
+    core::matrix::init();
   }
 }
 
 namespace key_config {
 std::array<int, static_cast<size_t>(key::MAX)> key_map{
-    KEY_A, KEY_D, KEY_S, KEY_SPACE, KEY_J, KEY_K, KEY_L};
+    KEY_A, KEY_D, KEY_S, KEY_SPACE, KEY_J, KEY_K, KEY_L, KEY_E};
 
 static void
 generate_default_config(const std::filesystem::path &conf_file_path) {

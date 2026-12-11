@@ -16,6 +16,7 @@ enum class key {
   rotate_clock_wise,
   rotate_counter_clock_wise,
   hold,
+  reset,
   MAX,
 };
 

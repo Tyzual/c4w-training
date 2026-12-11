@@ -10,8 +10,9 @@ int main(void) {
   SetTargetFPS(c4wt::constant::FPS);
   c4wt::game_state::init();
   c4wt::game_play::input::key_config::init();
-  c4wt::game_play::core::matrix::init();
   c4wt::game_play::render::init();
+
+  c4wt::game_play::core::matrix::init();
   while (!WindowShouldClose()) {
     c4wt::current_state::handle_input();
     c4wt::current_state::render();

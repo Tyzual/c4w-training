@@ -220,6 +220,8 @@ bool add_active_block() {
 }
 
 bool init() {
+  memset(reinterpret_cast<void *>(ground_.data()), 0, sizeof(ground_));
+  hold_block_type = block::data::block_type::MAX;
   for (int i = 0; i < candidate_block.size(); ++i) {
     candidate_block[i] =
         static_cast<block::data::block_type>(i % constant::BLOCK_CNT);
