@@ -1,9 +1,10 @@
-#include "render/render.h"
+#include "game_play/render/render.h"
 
 #include <array>
 
 #include "raylib.h"
-#include "render/constant.h"
+
+#include "game_play/render/constant.h"
 
 namespace c4wt {
 namespace render {

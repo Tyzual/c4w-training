@@ -1,6 +1,6 @@
-#include "input/input.h"
+#include "game_play/input/input.h"
 
-#include "core/playground.h"
+#include "game_play/core/playground.h"
 
 #include "raylib.h"
 

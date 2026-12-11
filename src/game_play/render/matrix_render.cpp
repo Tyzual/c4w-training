@@ -1,5 +1,7 @@
-#include "render/matrix_render.h"
-#include "core/playground.h"
+#include "game_play/render/matrix_render.h"
+
+#include "game_play/render/constant.h"
+#include "game_play/core/playground.h"
 
 namespace c4wt {
 namespace render {

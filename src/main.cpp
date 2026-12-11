@@ -1,8 +1,8 @@
 #include "constant/constant.h"
-#include "core/block.h"
-#include "core/playground.h"
-#include "input/input.h"
-#include "render/render.h"
+#include "game_play/core/block.h"
+#include "game_play/core/playground.h"
+#include "game_play/input/input.h"
+#include "game_play/render/render.h"
 
 int main(void) {
   InitWindow(c4wt::constant::SCREEN_WIDTH, c4wt::constant::SCREEN_HEIGHT,

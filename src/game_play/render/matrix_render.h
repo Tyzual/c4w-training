@@ -1,9 +1,6 @@
 #pragma once
 
-#include "constant/constant.h"
-#include "core/playground.h"
-
-#include "render/constant.h "
+#include <cstdint>
 
 namespace c4wt {
 namespace render {

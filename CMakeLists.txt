@@ -14,17 +14,17 @@ endif()
 
 set(C4W_SRC
     src/main.cpp
-    src/core/playground.h
-    src/core/playground.cpp
-    src/core/block.h
     src/constant/constant.h
-    src/render/render.h
-    src/render/render.cpp
-    src/render/constant.h
-    src/render/matrix_render.h
-    src/render/matrix_render.cpp
-    src/input/input.h
-    src/input/input.cpp
+    src/game_play/core/playground.h
+    src/game_play/core/playground.cpp
+    src/game_play/core/block.h
+    src/game_play/render/render.h
+    src/game_play/render/render.cpp
+    src/game_play/render/constant.h
+    src/game_play/render/matrix_render.h
+    src/game_play/render/matrix_render.cpp
+    src/game_play/input/input.h
+    src/game_play/input/input.cpp
 )
 
 add_executable(c4wt ${C4W_SRC})
