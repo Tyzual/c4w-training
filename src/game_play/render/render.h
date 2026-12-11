@@ -5,6 +5,7 @@
 #include "game_play/render/matrix_render.h"
 
 namespace c4wt {
+namespace game_play {
 namespace render {
 
 extern void init();
@@ -24,5 +25,5 @@ inline void render() {
 }
 
 } // namespace render
-
+} // namespace game_play
 } // namespace c4wt

@@ -1,9 +1,10 @@
 #include "game_play/render/matrix_render.h"
 
-#include "game_play/render/constant.h"
 #include "game_play/core/playground.h"
+#include "game_play/render/constant.h"
 
 namespace c4wt {
+namespace game_play {
 namespace render {
 
 void render_background() {
@@ -139,4 +140,5 @@ void render_ghost() {
 }
 
 } // namespace render
+} // namespace game_play
 } // namespace c4wt

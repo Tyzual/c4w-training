@@ -3,6 +3,7 @@
 #include <cstdint>
 
 namespace c4wt {
+namespace game_play {
 namespace render {
 
 constexpr int32_t dash_size = 10;
@@ -21,4 +22,5 @@ inline void render_matrix() {
 }
 
 } // namespace render
+} // namespace game_play
 } // namespace c4wt

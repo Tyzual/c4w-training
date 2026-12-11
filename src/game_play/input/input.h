@@ -3,6 +3,7 @@
 #include <array>
 
 namespace c4wt {
+namespace game_play {
 namespace input {
 void handle_input();
 
@@ -21,6 +22,8 @@ enum class key {
 extern std::array<int, static_cast<size_t>(key::MAX)> key_map;
 
 void init();
-}
+
+} // namespace key_config
 } // namespace input
+} // namespace game_play
 } // namespace c4wt

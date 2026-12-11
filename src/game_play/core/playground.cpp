@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 namespace c4wt {
+namespace game_play {
 namespace core {
 namespace matrix {
 std::array<std::array<block::data::tile, WIDTH>, HEIGHT> ground_{0};
@@ -338,4 +339,5 @@ void hold() {
 }
 } // namespace matrix
 } // namespace core
+} // namespace game_play
 } // namespace c4wt

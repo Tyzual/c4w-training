@@ -9,6 +9,7 @@
 #include "raylib.h"
 
 namespace c4wt {
+namespace game_play {
 namespace core {
 namespace matrix {
 
@@ -93,7 +94,6 @@ extern std::array<block::data::block_type, constant::CANDIDATE_BLOCK_CNT>
     candidate_block;
 extern uint8_t active_block_idx;
 
-
 enum class move_direction {
   left,
   right,
@@ -117,4 +117,5 @@ void hold();
 
 }; // namespace matrix
 } // namespace core
+} // namespace game_play
 } // namespace c4wt

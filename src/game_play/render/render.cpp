@@ -7,6 +7,7 @@
 #include "game_play/render/constant.h"
 
 namespace c4wt {
+namespace game_play {
 namespace render {
 
 static std::array<RenderTexture2D,
@@ -122,4 +123,5 @@ void render_hold_block() {
 }
 
 } // namespace render
+} // namespace game_play
 } // namespace c4wt

@@ -8,6 +8,7 @@
 #include <fstream>
 
 namespace c4wt {
+namespace game_play {
 namespace input {
 
 static float key_pressed_duration = 0;
@@ -160,4 +161,5 @@ void init() {
 
 } // namespace key_config
 } // namespace input
+} // namespace game_play
 } // namespace c4wt

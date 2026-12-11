@@ -5,6 +5,7 @@
 #include <utility>
 
 namespace c4wt {
+namespace game_play {
 namespace core {
 namespace block {
 
@@ -449,4 +450,5 @@ template <> struct wall_kick_map<2> {
 
 } // namespace block
 } // namespace core
+} // namespace game_play
 } // namespace c4wt

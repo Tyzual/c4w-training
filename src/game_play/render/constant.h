@@ -6,6 +6,7 @@
 #include "game_play/core/playground.h"
 
 namespace c4wt {
+namespace game_play {
 namespace render {
 
 constexpr int32_t padding_pixel = 20;
@@ -27,4 +28,5 @@ constexpr Vector2 matrix_top_left_pixel{
 constexpr Vector2 matrix_size_pixel{matrix_width_pixel, matrix_height_pixel};
 
 } // namespace render
+} // namespace game_play
 } // namespace c4wt

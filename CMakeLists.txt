@@ -25,6 +25,8 @@ set(C4W_SRC
     src/game_play/render/matrix_render.cpp
     src/game_play/input/input.h
     src/game_play/input/input.cpp
+    src/state_machine/game_state.h
+    src/state_machine/game_state.cpp
 )
 
 add_executable(c4wt ${C4W_SRC})
