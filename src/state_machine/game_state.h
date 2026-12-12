@@ -3,6 +3,9 @@
 namespace c4wt {
 namespace game_state {
 void init();
+
+void change_to_game_play();
+void change_to_main_screen();
 } // namespace game_state
 
 namespace current_state {

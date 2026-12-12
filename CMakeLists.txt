@@ -3,7 +3,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 set(RAYLIB_PATH "" CACHE STRING "set to use local raylib")
 
-include(${CMAKE_CURRENT_LIST_DIR}/cmake/findRaylib.cmake)
+include("${CMAKE_CURRENT_LIST_DIR}/cmake/findRaylib.cmake")
 
 project(c4w-t CXX)
 
@@ -15,6 +15,8 @@ endif()
 set(C4W_SRC
     src/main.cpp
     src/constant/constant.h
+    src/state_machine/game_state.h
+    src/state_machine/game_state.cpp
     src/game_play/core/playground.h
     src/game_play/core/playground.cpp
     src/game_play/core/block.h
@@ -25,11 +27,20 @@ set(C4W_SRC
     src/game_play/render/matrix_render.cpp
     src/game_play/input/input.h
     src/game_play/input/input.cpp
-    src/state_machine/game_state.h
-    src/state_machine/game_state.cpp
+    src/main_screen/input.h
+    src/main_screen/input.cpp
+    src/main_screen/render.h
+    src/main_screen/render.cpp
+    src/util/render_cjk.h
+    src/util/render_cjk.cpp
+)
+
+add_custom_target(copy_asset ALL
+    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/asset"
 )
 
 add_executable(c4wt ${C4W_SRC})
-target_include_directories(c4wt PRIVATE ${CMAKE_CURRENT_LIST_DIR}/src)
+add_dependencies(c4wt copy_asset)
+target_include_directories(c4wt PRIVATE "${CMAKE_CURRENT_LIST_DIR}/src")
 target_link_libraries(c4wt PRIVATE raylib)
 set_property(TARGET c4wt PROPERTY CXX_STANDARD 26)

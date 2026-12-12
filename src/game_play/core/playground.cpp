@@ -2,6 +2,7 @@
 #include "constant/constant.h"
 
 #include <algorithm>
+#include <cstring>
 #include <random>
 #include <stdexcept>
 

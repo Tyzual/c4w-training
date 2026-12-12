@@ -12,7 +12,6 @@ int main(void) {
   c4wt::game_play::input::key_config::init();
   c4wt::game_play::render::init();
 
-  c4wt::game_play::core::matrix::init();
   while (!WindowShouldClose()) {
     c4wt::current_state::handle_input();
     c4wt::current_state::render();

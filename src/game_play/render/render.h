@@ -1,9 +1,8 @@
 #pragma once
 
-#include "raylib.h"
-
 #include "game_play/render/matrix_render.h"
 
+#include "raylib.h"
 namespace c4wt {
 namespace game_play {
 namespace render {

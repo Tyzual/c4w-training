@@ -1,6 +1,7 @@
 #include "game_play/input/input.h"
 
 #include "game_play/core/playground.h"
+#include "state_machine/game_state.h"
 
 #include "raylib.h"
 
@@ -37,8 +38,10 @@ void handle_input() {
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_down)]);
   const bool hold_key_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::hold)]);
-  const bool move_bottm_pressed = IsKeyPressed(
+  const bool move_bottom_pressed = IsKeyPressed(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_bottom)]);
+  const bool ret_pressed = IsKeyPressed(
+      key_config::key_map[static_cast<uint8_t>(key_config::key::ret)]);
   const bool left_key_down = IsKeyDown(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_left)]);
   const bool right_key_down = IsKeyDown(
@@ -98,7 +101,7 @@ void handle_input() {
         core::block::direction::rotate_direction::counter_clock_wise);
   }
 
-  if (move_bottm_pressed) {
+  if (move_bottom_pressed) {
     core::matrix::down_freeze();
   }
 
@@ -109,11 +112,15 @@ void handle_input() {
   if (reset_key_pressed) {
     core::matrix::init();
   }
+
+  if (ret_pressed) {
+    game_state::change_to_main_screen();
+  }
 }
 
 namespace key_config {
 std::array<int, static_cast<size_t>(key::MAX)> key_map{
-    KEY_A, KEY_D, KEY_S, KEY_SPACE, KEY_J, KEY_K, KEY_L, KEY_E};
+    KEY_A, KEY_D, KEY_S, KEY_SPACE, KEY_J, KEY_K, KEY_L, KEY_E, KEY_Q};
 
 static void
 generate_default_config(const std::filesystem::path &conf_file_path) {

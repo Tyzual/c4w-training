@@ -2,6 +2,9 @@
 
 #include "game_play/input/input.h"
 #include "game_play/render/render.h"
+#include "game_play/core/playground.h"
+#include "main_screen/input.h"
+#include "main_screen/render.h"
 
 namespace c4wt {
 
@@ -26,9 +29,21 @@ void render() {
 
 namespace game_state {
 void init() {
+  current_state::fn_handle_input = main_screen::handle_input;
+  current_state::fn_render = main_screen::render;
+}
+
+void change_to_game_play() {
+  c4wt::game_play::core::matrix::init();
   current_state::fn_handle_input = game_play::input::handle_input;
   current_state::fn_render = game_play::render::render;
 }
+
+void change_to_main_screen() {
+  current_state::fn_handle_input = main_screen::handle_input;
+  current_state::fn_render = main_screen::render;
+}
+
 } // namespace game_state
 
 } // namespace c4wt
