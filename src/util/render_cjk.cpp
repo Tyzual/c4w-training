@@ -170,9 +170,11 @@ static void DrawTextBoxed(Font font, const std::u8string &text, Rectangle rec,
 
 [[nodiscard]] Font draw_cjk(const std::u8string &string, const Rectangle &rect,
                             float font_size, float spacing, Color tint) {
+  if (string.empty()) {
+    return Font{0};
+  }
+  // DrawRectangleLinesEx(rect, 2, BLACK);
   auto [font_data, data_size] = get_font_data();
-  //   const std::u8string title{u8"欢迎使用 c4w 训练程序，祝你早日成为 c4w
-  //   大尸"};
 
   int codepoint_cnt = 0;
   int *codepoints = LoadCodepoints(

@@ -1,0 +1,177 @@
+#include "key_config/key_config.h"
+
+#include "constant/constant.h"
+#include "game_play/input/input.h"
+#include "state_machine/game_state.h"
+#include "util/render_cjk.h"
+
+#include "raylib.h"
+
+#include <mutex>
+#include <string>
+
+namespace c4wt {
+namespace key_config {
+
+struct render_data_item {
+  std::u8string label;
+  Rectangle rect;
+};
+
+constexpr int32_t button_invalid = 1024;
+constexpr int32_t button_return = 1025;
+static int32_t active_button = button_invalid;
+static bool wait_input = false;
+auto current_key_map = game_play::input::key_config::key_map;
+
+void init() { current_key_map = game_play::input::key_config::key_map; }
+
+const auto &get_render_data() {
+  static std::array<render_data_item,
+                    static_cast<size_t>(game_play::input::key_config::key::MAX)>
+      render_data;
+  static std::once_flag _once_flag;
+  std::call_once(_once_flag, [&] {
+    std::array<std::u8string,
+               static_cast<size_t>(game_play::input::key_config::key::MAX)>
+        label{u8"左移",       u8"右移", u8"软降", u8"硬降", u8"顺时针旋转",
+              u8"逆时针旋转", u8"锁定", u8"重置", u8"返回"};
+    Vector2 top_left{constant::SCREEN_WIDTH * 0.2,
+                     constant::SCREEN_HEIGHT * 0.2};
+    constexpr float padding_y = 20;
+    constexpr float width = 250;
+    constexpr float height = 40;
+    for (uint32_t i = 0; i < render_data.size(); ++i) {
+      auto &data_item = render_data[i];
+      data_item.label = std::move(label[i]);
+      data_item.rect.x = top_left.x;
+      data_item.rect.y = top_left.y;
+      data_item.rect.height = height;
+      data_item.rect.width = width;
+      top_left.y += height + padding_y;
+    }
+  });
+  return render_data;
+}
+
+constexpr Rectangle return_button_pos{constant::SCREEN_WIDTH * 0.5 - 50,
+                                      constant::SCREEN_HEIGHT - 100, 500, 50};
+const std::u8string return_button_label{u8"完成"};
+
+template <typename FONT_HANDLES>
+static void render_title(FONT_HANDLES &font_handles) {
+  Rectangle rect{constant::SCREEN_WIDTH * 0.2,
+                 constant::SCREEN_HEIGHT * 0.2 - 80, 250, 50};
+  font_handles[0] = util::draw_cjk(u8"键鼠：", rect, 50, 0, BLACK);
+}
+
+template <typename FONT_HANDLES>
+static void render_keyboard_cfg(FONT_HANDLES &font_handles) {
+  constexpr float font_size = 40;
+  constexpr float key_offset_x = 150;
+  const auto &render_data = get_render_data();
+  ClearBackground(RAYWHITE);
+  for (auto i = 0uz; i < render_data.size(); ++i) {
+    const auto &render_item = render_data[i];
+    if (active_button == i) {
+      DrawRectangleLinesEx(render_item.rect, 2, BLACK);
+    }
+    font_handles[i * 2] = util::draw_cjk(render_item.label, render_item.rect,
+                                         font_size, 0, BLACK);
+    auto key_rect = render_item.rect;
+    key_rect.x += key_offset_x;
+    key_rect.width -= key_offset_x;
+    if (active_button == i && wait_input) {
+      font_handles[i * 2 + 1] =
+          util::draw_cjk(u8"_", key_rect, font_size, 0, BLACK);
+    } else {
+      std::u8string key;
+      const char *key_name = GetKeyName(current_key_map[i]);
+      if (!key_name) {
+        if (current_key_map[i] == KEY_SPACE) {
+          key = u8"SPACE";
+        } else {
+          key = u8"???";
+        }
+      } else {
+        key = std::u8string(
+            reinterpret_cast<const char8_t *>(TextToUpper(key_name)));
+      }
+      font_handles[i * 2 + 1] =
+          util::draw_cjk(key, key_rect, font_size, 0, BLACK);
+    }
+  }
+}
+
+template <typename FONT_HANDLE>
+static void render_return_button(FONT_HANDLE &font_handle) {
+  if (active_button == button_return) {
+    DrawRectangleLinesEx(return_button_pos, 2, BLACK);
+  }
+  font_handle =
+      util::draw_cjk(return_button_label, return_button_pos, 40, 0, BLACK);
+}
+
+void render() {
+  std::array<util::font_handle, 2> title_font_handles{};
+  std::array<util::font_handle,
+             static_cast<size_t>(game_play::input::key_config::key::MAX) * 2>
+      keyboard_font_handles{};
+  util::font_handle return_button_font_handle;
+
+  BeginDrawing();
+  {
+    render_title(title_font_handles);
+    render_keyboard_cfg(keyboard_font_handles);
+    render_return_button(return_button_font_handle);
+  }
+  EndDrawing();
+}
+
+static void handle_keyboard() {
+  auto mouse_pos = GetMousePosition();
+  auto is_btn_release = IsMouseButtonReleased(MOUSE_BUTTON_LEFT);
+  if (!wait_input) {
+    const auto &render_data = get_render_data();
+    bool collision_detected = false;
+    for (auto i = 0uz; i < render_data.size(); ++i) {
+      const auto &rect = render_data[i].rect;
+      if (CheckCollisionPointRec(mouse_pos, rect)) {
+        active_button = i;
+        collision_detected = true;
+        if (is_btn_release) {
+          wait_input = true;
+        }
+        break;
+      }
+    }
+    if (CheckCollisionPointRec(mouse_pos, return_button_pos)) {
+      active_button = button_return;
+      if (is_btn_release) {
+        game_play::input::key_config::key_map = current_key_map;
+        game_play::input::key_config::save_config();
+        game_state::change_to_main_screen();
+      }
+    }
+    if (!collision_detected) {
+      active_button = button_invalid;
+    }
+    if (auto key = GetKeyPressed(); key == KEY_ESCAPE) {
+      game_state::change_to_main_screen();
+    }
+  } else {
+    if (auto key = GetKeyPressed(); key != 0) {
+      wait_input = false;
+      if (key != KEY_ESCAPE) {
+        if (active_button <
+            static_cast<int32_t>(game_play::input::key_config::key::MAX)) {
+          current_key_map[active_button] = key;
+        }
+      }
+    }
+  }
+}
+
+void handle_input() { handle_keyboard(); }
+} // namespace key_config
+} // namespace c4wt

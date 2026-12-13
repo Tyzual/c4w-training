@@ -232,6 +232,7 @@ bool init() {
                std::mt19937(rd()));
   std::shuffle(candidate_block.begin() + constant::BLOCK_CNT,
                candidate_block.end(), std::mt19937(rd()));
+  active_block_idx = 0;
 
   return add_active_block();
 }

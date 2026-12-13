@@ -10,7 +10,7 @@
 namespace c4wt {
 namespace main_screen {
 
-const std::u8string title{u8"欢迎使用 c4w 训练程序\n祝你早日成为 c4w 大尸"};
+const std::u8string title{u8"欢迎使用 C4W 练习程序\n祝你早日成为 C4W 大尸"};
 constexpr float title_size = 80;
 constexpr uint32_t title_offset_x = 300;
 constexpr uint32_t title_offset_y = 50;
@@ -18,7 +18,7 @@ constexpr Rectangle title_rect{constant::SCREEN_WIDTH / 2 - title_offset_x,
                                title_offset_y, 2 * title_offset_x,
                                title_offset_y * 4};
 
-const std::u8string start_text{u8"开始训练"};
+const std::u8string start_text{u8"开始练习"};
 constexpr float start_size = 55;
 constexpr float padding = 5;
 constexpr uint32_t start_offset_x = 80;

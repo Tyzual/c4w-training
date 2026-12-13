@@ -15,6 +15,13 @@ void handle_input() {
     if (CheckCollisionPointRec(pos, start_btn_rect)) {
       game_state::change_to_game_play();
     }
+    if (CheckCollisionPointRec(pos, conf_btn_rect)) {
+      game_state::change_to_key_config();
+    }
+  }
+
+  if (auto key = GetKeyPressed(); key == KEY_ESCAPE) {
+    game_state::running = false;
   }
 }
 

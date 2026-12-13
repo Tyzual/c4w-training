@@ -116,14 +116,17 @@ void handle_input() {
   if (ret_pressed) {
     game_state::change_to_main_screen();
   }
+
+  if (auto key = GetKeyPressed(); key == KEY_ESCAPE) {
+    game_state::change_to_main_screen();
+  }
 }
 
 namespace key_config {
 std::array<int, static_cast<size_t>(key::MAX)> key_map{
     KEY_A, KEY_D, KEY_S, KEY_SPACE, KEY_J, KEY_K, KEY_L, KEY_E, KEY_Q};
 
-static void
-generate_default_config(const std::filesystem::path &conf_file_path) {
+void save_config(const std::filesystem::path &conf_file_path) {
   std::fstream fs = std::fstream(
       conf_file_path, std::ios::out | std::ios::trunc | std::ios::binary);
   fs.write(reinterpret_cast<const char *>(key_map.data()), sizeof(key_map));
@@ -164,12 +167,26 @@ void init() {
     if (!std::filesystem::exists(conf_dir)) {
       std::filesystem::create_directory(conf_dir);
     }
-    generate_default_config(conf_file);
+    save_config(conf_file);
   } else {
     if (!load_config(conf_file)) {
-      generate_default_config(conf_file);
+      save_config(conf_file);
     }
   }
+}
+
+void save_config() {
+  std::filesystem::path application_path(GetApplicationDirectory());
+  auto conf_dir = application_path / "conf";
+  auto conf_file = conf_dir / "key_conf.dat";
+  bool conf_file_exist = std::filesystem::exists(conf_file);
+  if (conf_file_exist) {
+    std::filesystem::remove_all(conf_file);
+  }
+  if (!std::filesystem::exists(conf_dir)) {
+    std::filesystem::create_directory(conf_dir);
+  }
+  save_config(conf_file);
 }
 
 } // namespace key_config

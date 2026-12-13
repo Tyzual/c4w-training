@@ -27,6 +27,8 @@ set(C4W_SRC
     src/game_play/render/matrix_render.cpp
     src/game_play/input/input.h
     src/game_play/input/input.cpp
+    src/key_config/key_config.h
+    src/key_config/key_config.cpp
     src/main_screen/input.h
     src/main_screen/input.cpp
     src/main_screen/render.h

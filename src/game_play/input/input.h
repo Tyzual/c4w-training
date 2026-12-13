@@ -24,6 +24,7 @@ enum class key {
 extern std::array<int, static_cast<size_t>(key::MAX)> key_map;
 
 void init();
+void save_config();
 
 } // namespace key_config
 } // namespace input
