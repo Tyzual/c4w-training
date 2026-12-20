@@ -71,7 +71,7 @@ static void render_keyboard_cfg(FONT_HANDLES &font_handles) {
   constexpr float key_offset_x = 150;
   const auto &render_data = get_render_data();
   ClearBackground(RAYWHITE);
-  for (auto i = 0uz; i < render_data.size(); ++i) {
+  for (auto i = 0z; i < render_data.size(); ++i) {
     const auto &render_item = render_data[i];
     if (active_button == i) {
       DrawRectangleLinesEx(render_item.rect, 2, BLACK);
@@ -134,7 +134,7 @@ static void handle_keyboard() {
   if (!wait_input) {
     const auto &render_data = get_render_data();
     bool collision_detected = false;
-    for (auto i = 0uz; i < render_data.size(); ++i) {
+    for (auto i = 0z; i < render_data.size(); ++i) {
       const auto &rect = render_data[i].rect;
       if (CheckCollisionPointRec(mouse_pos, rect)) {
         active_button = i;

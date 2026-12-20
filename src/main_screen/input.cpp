@@ -10,13 +10,22 @@ namespace main_screen {
 
 void handle_input() {
   const bool left_btn_release = IsMouseButtonReleased(MOUSE_BUTTON_LEFT);
-  if (left_btn_release) {
-    auto pos = GetMousePosition();
-    if (CheckCollisionPointRec(pos, start_btn_rect)) {
-      game_state::change_to_game_play();
-    }
-    if (CheckCollisionPointRec(pos, conf_btn_rect)) {
-      game_state::change_to_key_config();
+  const auto &render_data = get_data();
+  auto pos = GetMousePosition();
+  for (auto i = 0z; i < render_data.size(); ++i) {
+    const auto &item = render_data[i];
+    if (CheckCollisionPointRec(pos, item.rect)) {
+      active_button = i;
+      if (left_btn_release) {
+        if (i >= static_cast<size_t>(button_idx::exercise_normal) &&
+            i <= static_cast<size_t>(button_idx::exercise_side)) {
+          game_state::change_to_game_play();
+        } else {
+          if (i == static_cast<size_t>(button_idx::key_config)) {
+            game_state::change_to_key_config();
+          }
+        }
+      }
     }
   }
 
