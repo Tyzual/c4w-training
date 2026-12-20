@@ -27,7 +27,7 @@ void render_block_to_texture(const BLOCK &block, RenderTexture2D &texture) {
   for (int i = 0; i < block.size(); ++i) {
     const auto &row = block[i]; /* 横行*/
     for (int j = 0; j < row.size(); ++j) {
-      if (row[j].dot_) {
+      if (row[j].state_ != core::block::data::tile_state::empty) {
         auto bottom_left_x_pixel = j * tile_len_pixel;
         auto bottom_left_y_pixel = (render_line_offset - i) * tile_len_pixel;
         DrawRectangle(bottom_left_x_pixel, bottom_left_y_pixel, tile_len_pixel,

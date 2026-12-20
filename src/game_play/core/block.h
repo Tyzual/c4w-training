@@ -25,8 +25,14 @@ enum class block_type : uint8_t {
 constexpr static uint8_t MAX_STAT = 4;
 constexpr static uint8_t MAX_STAT_MASK = 3;
 
+enum class tile_state {
+  empty = 0,   // 空
+  filled,      // 参与碰撞检测，参与消除
+  placeholder, // 不参与碰撞检测，参与消除，用于堆两边练习中的中间占位符
+};
+
 struct tile {
-  int dot_;
+  tile_state state_;
   uint8_t tile_idx_;
 };
 
@@ -45,27 +51,39 @@ struct t {
   constexpr static block_container_type<DIM> data{{
       {{
           // stat 0
-          {tile{0, 0}, tile{1, 0}, tile{0, 0}},
-          {tile{1, 1}, tile{1, 2}, tile{1, 3}},
-          {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 0},
+           tile{tile_state::empty, 0}},
+          {tile{tile_state::filled, 1}, tile{tile_state::filled, 2},
+           tile{tile_state::filled, 3}},
+          {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+           tile{tile_state::empty, 0}},
       }},
       {{
           // stat 1
-          {tile{0, 0}, tile{1, 1}, tile{0, 0}},
-          {tile{0, 0}, tile{1, 2}, tile{1, 0}},
-          {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+           tile{tile_state::empty, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+           tile{tile_state::filled, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+           tile{tile_state::empty, 0}},
       }},
       {{
           // stat 2
-          {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-          {tile{1, 3}, tile{1, 2}, tile{1, 1}},
-          {tile{0, 0}, tile{1, 0}, tile{0, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+           tile{tile_state::empty, 0}},
+          {tile{tile_state::filled, 3}, tile{tile_state::filled, 2},
+           tile{tile_state::filled, 1}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 0},
+           tile{tile_state::empty, 0}},
       }},
       {{
           // stat 3
-          {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-          {tile{1, 0}, tile{1, 2}, tile{0, 0}},
-          {tile{0, 0}, tile{1, 1}, tile{0, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+           tile{tile_state::empty, 0}},
+          {tile{tile_state::filled, 0}, tile{tile_state::filled, 2},
+           tile{tile_state::empty, 0}},
+          {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+           tile{tile_state::empty, 0}},
       }},
   }};
 };
@@ -79,27 +97,39 @@ struct l {
   constexpr static block_container_type<DIM> data{
       {{{
            // stat 0
-           {tile{0, 0}, tile{0, 0}, tile{1, 0}},
-           {tile{1, 1}, tile{1, 2}, tile{1, 3}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 0}},
+           {tile{tile_state::filled, 1}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 3}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 1
-           {tile{0, 0}, tile{1, 1}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 3}, tile{1, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::filled, 0}},
        }},
        {{
            // stat 2
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 3}, tile{1, 2}, tile{1, 1}},
-           {tile{1, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 3}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 1}},
+           {tile{tile_state::filled, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 3
-           {tile{1, 0}, tile{1, 3}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 1}, tile{0, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::empty, 0}},
        }}}};
 };
 
@@ -112,27 +142,39 @@ struct j {
   constexpr static block_container_type<DIM> data{
       {{{
            // stat 0
-           {tile{1, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 1}, tile{1, 2}, tile{1, 3}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 1}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 3}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 1
-           {tile{0, 0}, tile{1, 1}, tile{1, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::filled, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 2
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 3}, tile{1, 2}, tile{1, 1}},
-           {tile{0, 0}, tile{0, 0}, tile{1, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 3}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 1}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 0}},
        }},
        {{
            // stat 3
-           {tile{0, 0}, tile{1, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-           {tile{1, 0}, tile{1, 1}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::empty, 0}},
        }}}};
 };
 
@@ -145,27 +187,39 @@ struct s {
   constexpr static block_container_type<DIM> data{
       {{{
            // stat 0
-           {tile{0, 0}, tile{1, 0}, tile{1, 1}},
-           {tile{1, 2}, tile{1, 3}, tile{0, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 0},
+            tile{tile_state::filled, 1}},
+           {tile{tile_state::filled, 2}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 1
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 3}, tile{1, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{1, 1}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::filled, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 1}},
        }},
        {{
            // stat 2
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 3}, tile{1, 2}},
-           {tile{1, 1}, tile{1, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::filled, 2}},
+           {tile{tile_state::filled, 1}, tile{tile_state::filled, 0},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 3
-           {tile{1, 1}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 0}, tile{1, 3}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}},
+           {tile{tile_state::filled, 1}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
        }}}};
 };
 
@@ -178,27 +232,39 @@ struct z {
   constexpr static block_container_type<DIM> data{
       {{{
            // stat 0
-           {tile{1, 0}, tile{1, 1}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{1, 3}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 3}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 1
-           {tile{0, 0}, tile{0, 0}, tile{1, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{1, 1}},
-           {tile{0, 0}, tile{1, 3}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 1}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}},
        }},
        {{
            // stat 2
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 3}, tile{1, 2}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 1}, tile{1, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 3}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::filled, 0}},
        }},
        {{
            // stat 3
-           {tile{0, 0}, tile{1, 3}, tile{0, 0}},
-           {tile{1, 1}, tile{1, 2}, tile{0, 0}},
-           {tile{1, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 1}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}},
        }}}};
 };
 
@@ -208,26 +274,27 @@ struct o {
   constexpr static block_type NAME = block_type::o;
   constexpr static uint8_t WALL_KICK_TABLE_IDX = 0;
 
-  constexpr static block_container_type<DIM> data{{{{
-                                                       // stat 0
-                                                       {tile{1, 0}, tile{1, 1}},
-                                                       {tile{1, 2}, tile{1, 3}},
-                                                   }},
-                                                   {{
-                                                       // stat 1
-                                                       {tile{1, 2}, tile{1, 0}},
-                                                       {tile{1, 3}, tile{1, 1}},
-                                                   }},
-                                                   {{
-                                                       // stat 2
-                                                       {tile{1, 3}, tile{1, 2}},
-                                                       {tile{1, 1}, tile{1, 0}},
-                                                   }},
-                                                   {{
-                                                       // stat 3
-                                                       {tile{1, 1}, tile{1, 3}},
-                                                       {tile{1, 0}, tile{1, 2}},
-                                                   }}}};
+  constexpr static block_container_type<DIM> data{
+      {{{
+           // stat 0
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 1}},
+           {tile{tile_state::filled, 2}, tile{tile_state::filled, 3}},
+       }},
+       {{
+           // stat 1
+           {tile{tile_state::filled, 2}, tile{tile_state::filled, 0}},
+           {tile{tile_state::filled, 3}, tile{tile_state::filled, 1}},
+       }},
+       {{
+           // stat 2
+           {tile{tile_state::filled, 3}, tile{tile_state::filled, 2}},
+           {tile{tile_state::filled, 1}, tile{tile_state::filled, 0}},
+       }},
+       {{
+           // stat 3
+           {tile{tile_state::filled, 1}, tile{tile_state::filled, 3}},
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 2}},
+       }}}};
 };
 
 struct i {
@@ -239,31 +306,47 @@ struct i {
   constexpr static block_container_type<DIM> data{
       {{{
            // stat 0
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 0}, tile{1, 1}, tile{1, 2}, tile{1, 3}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::filled, 2}, tile{tile_state::filled, 3}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
        }},
        {{
            // stat 1
-           {tile{0, 0}, tile{0, 0}, tile{1, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{1, 1}, tile{0, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{1, 2}, tile{0, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{1, 3}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 1}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 2}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::filled, 3}, tile{tile_state::empty, 0}},
        }},
        {{
            // stat 2
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
-           {tile{1, 3}, tile{1, 2}, tile{1, 1}, tile{1, 0}},
-           {tile{0, 0}, tile{0, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::filled, 3}, tile{tile_state::filled, 2},
+            tile{tile_state::filled, 1}, tile{tile_state::filled, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::empty, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
        }},
        {{
            // stat 3
-           {tile{0, 0}, tile{1, 3}, tile{0, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 2}, tile{0, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 1}, tile{0, 0}, tile{0, 0}},
-           {tile{0, 0}, tile{1, 0}, tile{0, 0}, tile{0, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 3},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 2},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 1},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
+           {tile{tile_state::empty, 0}, tile{tile_state::filled, 0},
+            tile{tile_state::empty, 0}, tile{tile_state::empty, 0}},
        }}}};
 };
 } // namespace data

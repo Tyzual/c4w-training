@@ -109,7 +109,19 @@ const typename block::to_block_data<type>::type::data_type &get_active_block() {
   return block::to_block_data<type>::type::data[active_block_direction];
 }
 
-bool init();
+enum class play_mode{
+  normal = 0,
+
+  // exercise fill middle
+  // left middle blank
+  fill_middle,
+
+  // exercise fill side
+  // left side blank
+  fill_side,
+};
+
+bool init(play_mode mode);
 
 void down_freeze();
 void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y);

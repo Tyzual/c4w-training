@@ -38,7 +38,7 @@ void init() {
 }
 
 void change_to_game_play() {
-  c4wt::game_play::core::matrix::init();
+  game_play::core::matrix::init(game_play::core::matrix::play_mode::normal);
   current_state::fn_handle_input = game_play::input::handle_input;
   current_state::fn_render = game_play::render::render;
 }

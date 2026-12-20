@@ -10,7 +10,7 @@ namespace c4wt {
 namespace game_play {
 namespace core {
 namespace matrix {
-std::array<std::array<block::data::tile, WIDTH>, HEIGHT> ground_{0};
+std::array<std::array<block::data::tile, WIDTH>, HEIGHT> ground_{};
 
 // 坐标原点在左下角
 int32_t active_block_pos_x;
@@ -60,7 +60,7 @@ bool collision_detection(const BLOCK &block, int block_pos_x, int block_pos_y) {
   for (int i = 0; i < block.size(); ++i) {
     const auto &row = block[i]; /* 横行*/
     for (int j = 0; j < row.size(); ++j) {
-      if (row[j].dot_) {
+      if (row[j].state_ == block::data::tile_state::filled) {
         const auto pos_x = block_pos_x + j;
         const auto pos_y = block_pos_y + i;
         if (pos_x < 0) {
@@ -69,7 +69,8 @@ bool collision_detection(const BLOCK &block, int block_pos_x, int block_pos_y) {
         if (pos_x >= core::matrix::WIDTH || pos_y >= core::matrix::HEIGHT) {
           return false;
         }
-        if (pos_y > 0 && ground_[pos_y][pos_x].dot_) {
+        if (pos_y > 0 &&
+            ground_[pos_y][pos_x].state_ == block::data::tile_state::filled) {
           return false;
         }
       }
@@ -220,8 +221,52 @@ bool add_active_block() {
   return true;
 }
 
-bool init() {
+namespace {
+static void init_normal() {
   memset(reinterpret_cast<void *>(ground_.data()), 0, sizeof(ground_));
+}
+
+static void init_middle() {
+  memset(reinterpret_cast<void *>(ground_.data()), 0, sizeof(ground_));
+  for (auto i = 0z; i < ground_.size(); ++i) {
+    auto &line = ground_[i];
+    if (i == ground_.size() - 1) {
+      for (auto i : {0, 1, 2, 3, 4, 5, 7, 8, 9}) {
+        line[i] = block::data::tile{block::data::tile_state::filled, 0};
+      }
+    } else {
+      for (auto i : {0, 1, 2, 7, 8, 9}) {
+        line[i] = block::data::tile{block::data::tile_state::filled, 0};
+      }
+    }
+  }
+}
+static void init_side() {
+  memset(reinterpret_cast<void *>(ground_.data()), 0, sizeof(ground_));
+  for (auto i = 0z; i < ground_.size(); ++i) {
+    auto &line = ground_[i];
+    for (auto i : {3, 4, 5, 6}) {
+      line[i] = block::data::tile{block::data::tile_state::placeholder, 0};
+    }
+  }
+}
+} // namespace
+
+static play_mode current_mode = play_mode::normal;
+
+bool init(play_mode mode) {
+  current_mode = mode;
+  switch (mode) {
+  case play_mode::normal: {
+    init_normal();
+  } break;
+  case play_mode::fill_middle: {
+    init_middle();
+  } break;
+  case play_mode::fill_side: {
+    init_side();
+  } break;
+  }
   hold_block_type = block::data::block_type::MAX;
   for (int i = 0; i < candidate_block.size(); ++i) {
     candidate_block[i] =
@@ -243,7 +288,7 @@ template <typename BLOCK> void freeze_active_block_impl(const BLOCK &block) {
   for (int i = 0; i < block.size(); ++i) {
     const auto &row = block[i]; /* 横行*/
     for (int j = 0; j < row.size(); ++j) {
-      if (row[j].dot_) {
+      if (row[j].state_ == block::data::tile_state::filled) {
         const auto pos_x = active_block_pos_x + j;
         const auto pos_y = active_block_pos_y_top_idx + i;
         ground_[pos_y][pos_x] = row[j];
@@ -283,7 +328,7 @@ static void clean_play_ground() {
     current_line_cleard = true;
     auto &row = ground_[i];
     for (int j = 0; j < row.size(); ++j) {
-      if (!row[j].dot_) {
+      if (row[j].state_ == block::data::tile_state::empty) {
         current_line_cleard = false;
         break;
       }
@@ -293,6 +338,20 @@ static void clean_play_ground() {
     } else {
       if (clear_line_cnt != 0)
         ground_[i + clear_line_cnt] = ground_[i];
+    }
+  }
+
+  // fill matrix in fill_middle and fill_side mode
+  for (uint8_t i = 0; i < clear_line_cnt; ++i) {
+    auto &line = ground_[i];
+    if (current_mode == play_mode::fill_middle) {
+      for (auto j : {0, 1, 2, 7, 8, 9}) {
+        line[j] = block::data::tile{block::data::tile_state::filled, 0};
+      }
+    } else if (current_mode == play_mode::fill_side) {
+      for (auto j : {3, 4, 5, 6}) {
+        line[j] = block::data::tile{block::data::tile_state::placeholder, 0};
+      }
     }
   }
 }

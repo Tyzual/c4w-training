@@ -42,13 +42,19 @@ inline int32_t to_visible_idx(int32_t y) {
 void render_playground() {
   for (auto y = core::matrix::VISIBLE_HEIGHT; y < core::matrix::HEIGHT; ++y) {
     for (uint32_t x = 0; x < core::matrix::WIDTH; ++x) {
-      if (core::matrix::ground_[y][x].dot_) {
+      if (core::matrix::ground_[y][x].state_ !=
+          core::block::data::tile_state::empty) {
         Vector2 top_left{0};
         top_left.x = matrix_top_left_pixel.x + x * tile_len_pixel;
         top_left.y =
             matrix_top_left_pixel.y + to_visible_idx(y) * tile_len_pixel;
+        Color color = DARKGRAY;
+        if (core::matrix::ground_[y][x].state_ ==
+            core::block::data::tile_state::placeholder) {
+          color = LIGHTGRAY;
+        }
         DrawRectangle(top_left.x, top_left.y, tile_len_pixel, tile_len_pixel,
-                      DARKGRAY);
+                      color);
       }
     }
   }
@@ -61,7 +67,7 @@ void render_tile(const BLOCK &block, int32_t block_pos_x,
   for (int i = 0; i < block.size(); ++i) {
     const auto &row = block[i]; /* 横行*/
     for (int j = 0; j < row.size(); ++j) {
-      if (row[j].dot_) {
+      if (row[j].state_ != core::block::data::tile_state::empty) {
         auto pos_x = block_pos_x + j;
         auto pos_y = block_pos_y.to_visible_top_idx() + i;
         if (pos_x < 0 || pos_y < 0) {

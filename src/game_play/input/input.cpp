@@ -110,7 +110,7 @@ void handle_input() {
   }
 
   if (reset_key_pressed) {
-    core::matrix::init();
+    game_play::core::matrix::init(game_play::core::matrix::play_mode::normal);
   }
 
   if (ret_pressed) {
