@@ -49,11 +49,15 @@ void handle_input() {
   const bool move_down_key_down = IsKeyDown(
       key_config::key_map[static_cast<uint8_t>(key_config::key::move_down)]);
 
-  const bool is_left_key_released = IsKeyReleased(KEY_A);
-  const bool is_right_key_released = IsKeyReleased(KEY_D);
-  const bool is_s_key_released = IsKeyReleased(KEY_S);
+  const bool is_left_key_released = IsKeyReleased(
+      key_config::key_map[static_cast<uint8_t>(key_config::key::move_left)]);
+  const bool is_right_key_released = IsKeyReleased(
+      key_config::key_map[static_cast<uint8_t>(key_config::key::move_right)]);
 
-  if (is_left_key_released || is_right_key_released || is_s_key_released) {
+  const bool is_down_key_released = IsKeyReleased(
+      key_config::key_map[static_cast<uint8_t>(key_config::key::move_down)]);
+
+  if (is_left_key_released || is_right_key_released || is_down_key_released) {
     key_pressed_duration = 0;
     first_locked = false;
     move_threshold = FIST_LOCK_THRESHOLD;
