@@ -19,7 +19,7 @@ struct render_data_item {
 };
 
 constexpr int32_t button_invalid = 1024;
-constexpr int32_t button_return = 1025;
+constexpr int32_t button_finish = 1025;
 static int32_t active_button = button_invalid;
 static bool wait_input = false;
 auto current_key_map = game_play::input::key_config::key_map;
@@ -54,7 +54,7 @@ const auto &get_render_data() {
   return render_data;
 }
 
-constexpr Rectangle return_button_pos{constant::SCREEN_WIDTH * 0.5 - 50,
+constexpr Rectangle finish_button_pos{constant::SCREEN_WIDTH * 0.5 - 50,
                                       constant::SCREEN_HEIGHT - 100, 500, 50};
 const std::u8string return_button_label{u8"完成"};
 
@@ -66,7 +66,8 @@ static void render_title(FONT_HANDLES &font_handles) {
 }
 
 template <typename FONT_HANDLES>
-static void render_keyboard_cfg(FONT_HANDLES &font_handles) {
+static void render_keyboard_cfg(FONT_HANDLES &font_handles,
+                                util::font_handle &active_marker_font_handle) {
   constexpr float font_size = 40;
   constexpr float key_offset_x = 150;
   const auto &render_data = get_render_data();
@@ -74,7 +75,10 @@ static void render_keyboard_cfg(FONT_HANDLES &font_handles) {
   for (auto i = 0z; i < render_data.size(); ++i) {
     const auto &render_item = render_data[i];
     if (active_button == i) {
-      DrawRectangleLinesEx(render_item.rect, 2, BLACK);
+      auto marker_rect = render_item.rect;
+      marker_rect.x -= 40;
+      active_marker_font_handle =
+          util::draw_cjk(u8">", marker_rect, font_size, 0, BLACK);
     }
     font_handles[i * 2] = util::draw_cjk(render_item.label, render_item.rect,
                                          font_size, 0, BLACK);
@@ -104,12 +108,16 @@ static void render_keyboard_cfg(FONT_HANDLES &font_handles) {
 }
 
 template <typename FONT_HANDLE>
-static void render_return_button(FONT_HANDLE &font_handle) {
-  if (active_button == button_return) {
-    DrawRectangleLinesEx(return_button_pos, 2, BLACK);
+static void render_return_button(FONT_HANDLE &font_handle,
+                                 util::font_handle &active_marker_font_handle) {
+  if (active_button == button_finish) {
+    auto marker_rect = finish_button_pos;
+    marker_rect.x -= 40;
+    active_marker_font_handle =
+        util::draw_cjk(u8">", marker_rect, 40, 0, BLACK);
   }
   font_handle =
-      util::draw_cjk(return_button_label, return_button_pos, 40, 0, BLACK);
+      util::draw_cjk(return_button_label, finish_button_pos, 40, 0, BLACK);
 }
 
 void render() {
@@ -118,12 +126,13 @@ void render() {
              static_cast<size_t>(game_play::input::key_config::key::MAX) * 2>
       keyboard_font_handles{};
   util::font_handle return_button_font_handle;
+  util::font_handle active_marker_font_handle;
 
   BeginDrawing();
   {
     render_title(title_font_handles);
-    render_keyboard_cfg(keyboard_font_handles);
-    render_return_button(return_button_font_handle);
+    render_keyboard_cfg(keyboard_font_handles, active_marker_font_handle);
+    render_return_button(return_button_font_handle, active_marker_font_handle);
   }
   EndDrawing();
 }
@@ -145,8 +154,9 @@ static void handle_keyboard() {
         break;
       }
     }
-    if (CheckCollisionPointRec(mouse_pos, return_button_pos)) {
-      active_button = button_return;
+    if (CheckCollisionPointRec(mouse_pos, finish_button_pos)) {
+      active_button = button_finish;
+      collision_detected = true;
       if (is_btn_release) {
         game_play::input::key_config::key_map = current_key_map;
         game_play::input::key_config::save_config();
