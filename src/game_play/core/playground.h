@@ -122,6 +122,7 @@ enum class play_mode{
 };
 
 bool init(play_mode mode);
+bool init();
 
 void down_freeze();
 void get_ghost_position(int32_t &ghost_pos_x, bottom_idx &ghost_pos_y);

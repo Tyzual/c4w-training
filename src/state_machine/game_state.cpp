@@ -37,8 +37,8 @@ void init() {
   current_state::fn_render = main_screen::render;
 }
 
-void change_to_game_play() {
-  game_play::core::matrix::init(game_play::core::matrix::play_mode::normal);
+void change_to_game_play(game_play::core::matrix::play_mode play_mode) {
+  game_play::core::matrix::init(play_mode);
   current_state::fn_handle_input = game_play::input::handle_input;
   current_state::fn_render = game_play::render::render;
 }

@@ -18,8 +18,14 @@ void handle_input() {
       active_button = i;
       if (left_btn_release) {
         if (i >= static_cast<size_t>(button_idx::exercise_normal) &&
-            i <= static_cast<size_t>(button_idx::exercise_side)) {
-          game_state::change_to_game_play();
+            i <= static_cast<size_t>(button_idx::play_side)) {
+          auto play_mode = game_play::core::matrix::play_mode::normal;
+          if (i == static_cast<size_t>(button_idx::play_side)) {
+            play_mode = game_play::core::matrix::play_mode::fill_side;
+          } else if (i == static_cast<size_t>(button_idx::play_middle)) {
+            play_mode = game_play::core::matrix::play_mode::fill_middle;
+          }
+          game_state::change_to_game_play(play_mode);
         } else {
           if (i == static_cast<size_t>(button_idx::key_config)) {
             game_state::change_to_key_config();

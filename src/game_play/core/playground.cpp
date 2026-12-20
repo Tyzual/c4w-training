@@ -254,6 +254,8 @@ static void init_side() {
 
 static play_mode current_mode = play_mode::normal;
 
+bool init() { return init(current_mode); }
+
 bool init(play_mode mode) {
   current_mode = mode;
   switch (mode) {

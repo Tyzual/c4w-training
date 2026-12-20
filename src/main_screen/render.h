@@ -18,8 +18,8 @@ struct data_item {
 
 enum class button_idx {
   exercise_normal = 0,
-  exercise_middle,
-  exercise_side,
+  play_middle,
+  play_side,
   key_config,
   MAX,
 };
