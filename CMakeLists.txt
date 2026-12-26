@@ -51,7 +51,7 @@ add_custom_command(TARGET c4wt POST_BUILD
                    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/$<CONFIG>/asset")
 else()
 add_custom_command(TARGET c4wt POST_BUILD
-                   COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/assset")
+                   COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/asset")
 endif()
 
 set_property(TARGET c4wt PROPERTY CXX_STANDARD 26)
