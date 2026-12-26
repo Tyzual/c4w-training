@@ -7,7 +7,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/cmake/findRaylib.cmake")
 
 project(c4w-t CXX)
 
-if (MSVC)
+if(MSVC)
     add_compile_options("$<$<C_COMPILER_ID:MSVC>:/utf-8>")
     add_compile_options("$<$<CXX_COMPILER_ID:MSVC>:/utf-8>")
 endif()
@@ -37,12 +37,21 @@ set(C4W_SRC
     src/util/render_cjk.cpp
 )
 
-add_custom_target(copy_asset ALL
-    COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/asset"
-)
-
 add_executable(c4wt ${C4W_SRC})
-add_dependencies(c4wt copy_asset)
 target_include_directories(c4wt PRIVATE "${CMAKE_CURRENT_LIST_DIR}/src")
 target_link_libraries(c4wt PRIVATE raylib)
+if(MSVC)
+    target_link_options(c4wt PRIVATE
+        $<$<CONFIG:Release>:/SUBSYSTEM:WINDOWS>
+        $<$<CONFIG:Release>:/ENTRY:mainCRTStartup>)
+endif()
+
+if(MSVC)
+add_custom_command(TARGET c4wt POST_BUILD
+                   COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/$<CONFIG>/asset")
+else()
+add_custom_command(TARGET c4wt POST_BUILD
+                   COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_CURRENT_LIST_DIR}/asset" "${CMAKE_BINARY_DIR}/assset")
+endif()
+
 set_property(TARGET c4wt PROPERTY CXX_STANDARD 26)
