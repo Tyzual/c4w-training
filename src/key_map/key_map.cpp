@@ -11,8 +11,6 @@
 namespace c4wt {
 namespace key_map {
 
-static float key_pressed_duration = 0;
-
 std::array<int, static_cast<size_t>(key::MAX)> key_map{
     KEY_A, KEY_D, KEY_S, KEY_SPACE, KEY_J, KEY_K, KEY_L, KEY_E, KEY_Q};
 

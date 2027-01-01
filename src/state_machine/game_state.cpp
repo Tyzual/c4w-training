@@ -6,6 +6,7 @@
 #include "key_config/key_config.h"
 #include "main_screen/input.h"
 #include "main_screen/render.h"
+#include "util/gamepad.h"
 
 namespace c4wt {
 
@@ -15,6 +16,7 @@ static void (*fn_handle_input)() = nullptr;
 static void (*fn_render)() = nullptr;
 
 void handle_input() {
+  util::gamepad::update_left_stick_stat();
   if (fn_handle_input) {
     fn_handle_input();
   }

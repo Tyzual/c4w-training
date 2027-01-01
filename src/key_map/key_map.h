@@ -5,6 +5,8 @@
 namespace c4wt {
 namespace key_map {
 
+constexpr int gamepad_idx = 0;
+
 enum class key {
   move_left = 0,
   move_right,

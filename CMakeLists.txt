@@ -35,6 +35,8 @@ set(C4W_SRC
     src/main_screen/render.cpp
     src/util/render_cjk.h
     src/util/render_cjk.cpp
+    src/util/gamepad.h
+    src/util/gamepad.cpp
     src/key_map/key_map.h
     src/key_map/key_map.cpp
 )
