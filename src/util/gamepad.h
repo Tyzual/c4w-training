@@ -9,6 +9,7 @@ bool is_left_stick_move_down_once();
 bool is_left_stick_move_up_once();
 bool is_left_stick_move_left_once();
 bool is_left_stick_move_right_once();
+const char8_t* get_button_name(int button);
 
 } // namespace gamepad
 } // namespace util

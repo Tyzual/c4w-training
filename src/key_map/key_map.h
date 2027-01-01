@@ -20,10 +20,22 @@ enum class key {
   MAX,
 };
 
-extern std::array<int, static_cast<size_t>(key::MAX)> key_map;
+extern std::array<int, static_cast<size_t>(key::MAX)> keyboard;
+
+enum class gamepad {
+  rotate_clock_wise = 0,
+  rotate_counter_clock_wise,
+  move_bottom,
+  hold,
+  reset,
+  MAX
+};
+
+extern std::array<int, static_cast<size_t>(gamepad::MAX)> gamepad_map;
 
 void init();
-void save_config();
+void save_keyboard_config();
+void save_gamepad_config();
 
 } // namespace key_map
 } // namespace c4wt

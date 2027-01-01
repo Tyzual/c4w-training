@@ -68,12 +68,12 @@ static void handle_keyboard() {
   }
   if (IsKeyPressed(KEY_DOWN) ||
       IsKeyPressed(
-          key_map::key_map[static_cast<uint8_t>(key_map::key::move_down)])) {
+          key_map::keyboard[static_cast<uint8_t>(key_map::key::move_down)])) {
     move_active_button_down();
   }
   if (IsKeyPressed(KEY_ENTER) ||
       IsKeyPressed(
-          key_map::key_map[static_cast<uint8_t>(key_map::key::move_bottom)])) {
+          key_map::keyboard[static_cast<uint8_t>(key_map::key::move_bottom)])) {
     change_game_state();
   }
   if (auto key = GetKeyPressed(); key == KEY_ESCAPE) {

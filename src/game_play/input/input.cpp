@@ -24,39 +24,39 @@ static bool first_locked = false;
 
 void handle_input() {
   const bool left_key_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_left)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_left)]);
   const bool right_key_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_right)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_right)]);
   const bool rotate_clock_wite_key_pressed =
-      IsKeyPressed(key_map::key_map[static_cast<uint8_t>(
+      IsKeyPressed(key_map::keyboard[static_cast<uint8_t>(
           key_map::key::rotate_clock_wise)]);
   const bool rotate_conter_clock_wite_key_pressed =
-      IsKeyPressed(key_map::key_map[static_cast<uint8_t>(
+      IsKeyPressed(key_map::keyboard[static_cast<uint8_t>(
           key_map::key::rotate_counter_clock_wise)]);
   const bool reset_key_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::reset)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::reset)]);
   const bool move_down_key_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_down)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_down)]);
   const bool hold_key_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::hold)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::hold)]);
   const bool move_bottom_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_bottom)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_bottom)]);
   const bool ret_pressed = IsKeyPressed(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::ret)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::ret)]);
   const bool left_key_down = IsKeyDown(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_left)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_left)]);
   const bool right_key_down = IsKeyDown(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_right)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_right)]);
   const bool move_down_key_down = IsKeyDown(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_down)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_down)]);
 
   const bool is_left_key_released = IsKeyReleased(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_left)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_left)]);
   const bool is_right_key_released = IsKeyReleased(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_right)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_right)]);
 
   const bool is_down_key_released = IsKeyReleased(
-      key_map::key_map[static_cast<uint8_t>(key_map::key::move_down)]);
+      key_map::keyboard[static_cast<uint8_t>(key_map::key::move_down)]);
 
   if (is_left_key_released || is_right_key_released || is_down_key_released) {
     key_pressed_duration = 0;

@@ -71,6 +71,29 @@ bool is_left_stick_move_right_once() {
   return false;
 }
 
+const char8_t *get_button_name(int button) {
+  switch (button) {
+  case GAMEPAD_BUTTON_RIGHT_FACE_RIGHT:
+    return u8"B";
+  case GAMEPAD_BUTTON_RIGHT_FACE_LEFT:
+    return u8"X";
+  case GAMEPAD_BUTTON_RIGHT_FACE_UP:
+    return u8"Y";
+  case GAMEPAD_BUTTON_RIGHT_FACE_DOWN:
+    return u8"X";
+  case GAMEPAD_BUTTON_LEFT_TRIGGER_1:
+    return u8"LB";
+  case GAMEPAD_BUTTON_LEFT_TRIGGER_2:
+    return u8"LT";
+  case GAMEPAD_BUTTON_RIGHT_TRIGGER_1:
+    return u8"RB";
+  case GAMEPAD_BUTTON_RIGHT_TRIGGER_2:
+    return u8"RT";
+  default:
+    return u8"unknown";
+  }
+}
+
 } // namespace gamepad
 } // namespace util
 } // namespace c4wt
