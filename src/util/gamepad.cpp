@@ -39,17 +39,17 @@ void update_left_stick_stat() {
   }
 }
 
-bool is_left_stick_move_down_once() {
-  if (stick_y > 0.0f && !move_down_triggered) {
-    move_down_triggered = true;
+bool is_left_stick_move_up_once() {
+  if (stick_y < 0.0f && !move_up_triggered) {
+    move_up_triggered = true;
     return true;
   }
   return false;
 }
 
-bool is_left_stick_move_up_once() {
-  if (stick_y < 0.0f && !move_up_triggered) {
-    move_up_triggered = true;
+bool is_left_stick_move_down_once() {
+  if (stick_y > 0.0f && !move_down_triggered) {
+    move_down_triggered = true;
     return true;
   }
   return false;
@@ -69,6 +69,16 @@ bool is_left_stick_move_right_once() {
     return true;
   }
   return false;
+}
+
+bool is_left_stick_move_down() { return stick_y > 0.0f; }
+
+bool is_left_stick_move_left() { return stick_x < 0.0f; }
+
+bool is_left_stick_move_right() { return stick_x > 0.0f; }
+
+bool is_left_stick_position_center() {
+  return stick_x == 0.0f && stick_y == 0.0f;
 }
 
 const char8_t *get_button_name(int button) {

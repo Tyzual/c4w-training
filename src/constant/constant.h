@@ -11,7 +11,7 @@ constexpr uint32_t FPS = 120;
 constexpr uint32_t BLOCK_CNT = 7;
 constexpr uint32_t CANDIDATE_BLOCK_CNT = 2 * BLOCK_CNT;
 
-constexpr float STICK_DEAD_ZONE = 0.1f;
+constexpr float STICK_DEAD_ZONE = 0.2f;
 } // namespace constant
 
 } // namespace c4wt
