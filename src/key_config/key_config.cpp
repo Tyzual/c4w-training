@@ -1,7 +1,7 @@
 #include "key_config/key_config.h"
 
 #include "constant/constant.h"
-#include "game_play/input/input.h"
+#include "key_map/key_map.h"
 #include "state_machine/game_state.h"
 #include "util/render_cjk.h"
 
@@ -22,20 +22,18 @@ constexpr int32_t button_invalid = 1024;
 constexpr int32_t button_finish = 1025;
 static int32_t active_button = button_invalid;
 static bool wait_input = false;
-auto current_key_map = game_play::input::key_config::key_map;
+auto current_key_map = key_map::key_map;
 
-void init() { current_key_map = game_play::input::key_config::key_map; }
+void init() { current_key_map = key_map::key_map; }
 
 const auto &get_render_data() {
-  static std::array<render_data_item,
-                    static_cast<size_t>(game_play::input::key_config::key::MAX)>
+  static std::array<render_data_item, static_cast<size_t>(key_map::key::MAX)>
       render_data;
   static std::once_flag _once_flag;
   std::call_once(_once_flag, [&] {
-    std::array<std::u8string,
-               static_cast<size_t>(game_play::input::key_config::key::MAX)>
-        label{u8"左移",       u8"右移", u8"软降", u8"硬降", u8"顺时针旋转",
-              u8"逆时针旋转", u8"锁定", u8"重置", u8"返回"};
+    std::array<std::u8string, static_cast<size_t>(key_map::key::MAX)> label{
+        u8"左移",       u8"右移", u8"软降", u8"硬降", u8"顺时针旋转",
+        u8"逆时针旋转", u8"锁定", u8"重置", u8"返回"};
     Vector2 top_left{constant::SCREEN_WIDTH * 0.2,
                      constant::SCREEN_HEIGHT * 0.2};
     constexpr float padding_y = 20;
@@ -122,8 +120,7 @@ static void render_return_button(FONT_HANDLE &font_handle,
 
 void render() {
   std::array<util::font_handle, 2> title_font_handles{};
-  std::array<util::font_handle,
-             static_cast<size_t>(game_play::input::key_config::key::MAX) * 2>
+  std::array<util::font_handle, static_cast<size_t>(key_map::key::MAX) * 2>
       keyboard_font_handles{};
   util::font_handle return_button_font_handle;
   util::font_handle active_marker_font_handle;
@@ -158,23 +155,24 @@ static void handle_keyboard() {
       active_button = button_finish;
       collision_detected = true;
       if (is_btn_release) {
-        game_play::input::key_config::key_map = current_key_map;
-        game_play::input::key_config::save_config();
+        key_map::key_map = current_key_map;
+        key_map::save_config();
         game_state::change_to_main_screen();
       }
     }
     if (!collision_detected) {
       active_button = button_invalid;
     }
-    if (auto key = GetKeyPressed(); key == KEY_ESCAPE) {
+    if (auto key = GetKeyPressed();
+        (key == KEY_ESCAPE ||
+         key == current_key_map[static_cast<size_t>(key_map::key::ret)])) {
       game_state::change_to_main_screen();
     }
   } else {
     if (auto key = GetKeyPressed(); key != 0) {
       wait_input = false;
       if (key != KEY_ESCAPE) {
-        if (active_button <
-            static_cast<int32_t>(game_play::input::key_config::key::MAX)) {
+        if (active_button < static_cast<int32_t>(key_map::key::MAX)) {
           current_key_map[active_button] = key;
         }
       }
