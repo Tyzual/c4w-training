@@ -5,6 +5,7 @@
 #include "state_machine/game_state.h"
 
 int main(void) {
+  SetTraceLogLevel(LOG_NONE);
   InitWindow(c4wt::constant::SCREEN_WIDTH, c4wt::constant::SCREEN_HEIGHT,
              c4wt::constant::PROJECT_NAME);
   SetTargetFPS(c4wt::constant::FPS);

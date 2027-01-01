@@ -24,7 +24,10 @@ static int32_t active_button = button_invalid;
 static bool wait_input = false;
 auto current_key_map = key_map::key_map;
 
-void init() { current_key_map = key_map::key_map; }
+void init() {
+  active_button = button_invalid;
+  current_key_map = key_map::key_map;
+}
 
 const auto &get_render_data() {
   static std::array<render_data_item, static_cast<size_t>(key_map::key::MAX)>
@@ -136,6 +139,8 @@ void render() {
 
 static void handle_keyboard() {
   auto mouse_pos = GetMousePosition();
+  auto mouse_delta = GetMouseDelta();
+  auto mouse_moved = mouse_delta.x > 1 || mouse_delta.y > 1;
   auto is_btn_release = IsMouseButtonReleased(MOUSE_BUTTON_LEFT);
   if (!wait_input) {
     const auto &render_data = get_render_data();
@@ -143,8 +148,10 @@ static void handle_keyboard() {
     for (auto i = 0z; i < render_data.size(); ++i) {
       const auto &rect = render_data[i].rect;
       if (CheckCollisionPointRec(mouse_pos, rect)) {
-        active_button = i;
-        collision_detected = true;
+        if (mouse_moved) {
+          active_button = i;
+          collision_detected = true;
+        }
         if (is_btn_release) {
           wait_input = true;
         }
@@ -152,20 +159,60 @@ static void handle_keyboard() {
       }
     }
     if (CheckCollisionPointRec(mouse_pos, finish_button_pos)) {
-      active_button = button_finish;
-      collision_detected = true;
+      if (mouse_moved) {
+        active_button = button_finish;
+        collision_detected = true;
+      }
       if (is_btn_release) {
         key_map::key_map = current_key_map;
         key_map::save_config();
         game_state::change_to_main_screen();
       }
     }
-    if (!collision_detected) {
+    if (mouse_moved && !collision_detected) {
       active_button = button_invalid;
     }
-    if (auto key = GetKeyPressed();
-        (key == KEY_ESCAPE ||
-         key == current_key_map[static_cast<size_t>(key_map::key::ret)])) {
+
+    auto key = GetKeyPressed();
+    if (key == KEY_UP || key == KEY_W) {
+      if (active_button == button_invalid ||
+          active_button == static_cast<int32_t>(key_map::key::move_left)) {
+        active_button = button_finish;
+      } else if (active_button == button_finish) {
+        active_button = static_cast<int32_t>(key_map::key::MAX) - 1;
+      } else {
+        --active_button;
+      }
+    }
+
+    if (key == KEY_DOWN ||
+        key == current_key_map[static_cast<size_t>(key_map::key::move_down)]) {
+      if (active_button == button_invalid || active_button == button_finish) {
+        active_button = static_cast<int32_t>(key_map::key::move_left);
+      } else if (active_button == static_cast<int32_t>(key_map::key::MAX) - 1) {
+        active_button = button_finish;
+      } else {
+        ++active_button;
+      }
+    }
+
+    if (key == KEY_ENTER ||
+        key ==
+            current_key_map[static_cast<size_t>(key_map::key::move_bottom)]) {
+      if (active_button != button_invalid &&
+          active_button != static_cast<int32_t>(key_map::key::MAX)) {
+        if (active_button != button_finish) {
+          wait_input = true;
+        } else {
+          key_map::key_map = current_key_map;
+          key_map::save_config();
+          game_state::change_to_main_screen();
+        }
+      }
+    }
+
+    if (key == KEY_ESCAPE ||
+        key == current_key_map[static_cast<size_t>(key_map::key::ret)]) {
       game_state::change_to_main_screen();
     }
   } else {
