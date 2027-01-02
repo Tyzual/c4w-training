@@ -15,13 +15,18 @@ namespace game_play {
 namespace input {
 
 static float key_pressed_duration = 0;
+static float stick_push_duration = 0;
 
 // seconds
-constexpr float MOVE_THRSHOLD = 0.05;
-constexpr float FIRST_LOCK_THRESHOLD = 0.20;
-static float move_threshold = FIRST_LOCK_THRESHOLD;
+constexpr float KEY_MOVE_THRSHOLD = 0.05;
+constexpr float KEY_FIRST_LOCK_THRESHOLD = 0.20;
+static float key_move_threshold = KEY_FIRST_LOCK_THRESHOLD;
+static bool key_first_locked = false;
 
-static bool first_locked = false;
+constexpr float STICK_MOVE_THRSHOLD = 0.05;
+constexpr float STICK_FIRST_LOCK_THRESHOLD = 0.1;
+static float stick_move_threshold = STICK_FIRST_LOCK_THRESHOLD;
+static bool stick_first_locked = false;
 
 static void handle_keyboard() {
   const bool left_key_pressed = IsKeyPressed(
@@ -60,18 +65,18 @@ static void handle_keyboard() {
 
   if (is_left_key_released || is_right_key_released || is_down_key_released) {
     key_pressed_duration = 0;
-    first_locked = false;
-    move_threshold = FIRST_LOCK_THRESHOLD;
+    key_first_locked = false;
+    key_move_threshold = KEY_FIRST_LOCK_THRESHOLD;
   }
 
   if (left_key_down || right_key_down || move_down_key_down) {
     key_pressed_duration += GetFrameTime();
 
-    if (key_pressed_duration >= move_threshold) {
-      key_pressed_duration -= move_threshold;
-      if (!first_locked) {
-        move_threshold = MOVE_THRSHOLD;
-        first_locked = true;
+    if (key_pressed_duration >= key_move_threshold) {
+      key_pressed_duration -= key_move_threshold;
+      if (!key_first_locked) {
+        key_move_threshold = KEY_MOVE_THRSHOLD;
+        key_first_locked = true;
       }
       if (left_key_down) {
         move_active_block(core::matrix::move_direction::left);
@@ -154,19 +159,19 @@ static void handle_gamepad() {
   const bool left_stick_released =
       util::gamepad::is_left_stick_position_center();
   if (left_stick_released) {
-    key_pressed_duration = 0;
-    first_locked = false;
-    move_threshold = FIRST_LOCK_THRESHOLD;
+    stick_push_duration = 0;
+    stick_first_locked = false;
+    stick_move_threshold = STICK_FIRST_LOCK_THRESHOLD;
   }
 
   if (move_left || move_right || move_down) {
-    key_pressed_duration += GetFrameTime();
+    stick_push_duration += GetFrameTime();
 
-    if (key_pressed_duration >= move_threshold) {
-      key_pressed_duration -= move_threshold;
-      if (!first_locked) {
-        move_threshold = MOVE_THRSHOLD;
-        first_locked = true;
+    if (stick_push_duration >= stick_move_threshold) {
+      stick_push_duration -= stick_move_threshold;
+      if (!stick_first_locked) {
+        stick_move_threshold = STICK_MOVE_THRSHOLD;
+        stick_first_locked = true;
       }
       if (move_left) {
         move_active_block(core::matrix::move_direction::left);
